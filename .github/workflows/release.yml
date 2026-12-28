@@ -1,0 +1,135 @@
+# Builds and publishes a release when a version tag (v0.2.0, ...) is pushed.
+# It produces what the ArtCraft Launcher expects of an app's release: the
+# downloads and a SHA256SUMS.txt that lists the sum of each one.
+#
+# Started by hand ("Run workflow") it is a trial run: it tests and builds
+# everything and keeps the files as a workflow artifact, but publishes nothing.
+#
+# The tests and the build run side by side on two machines. A release is
+# published only when both have succeeded.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the current stable Rust
+        run: rustup update stable --no-self-update && rustup default stable
+
+      - name: Tests
+        run: cargo test --locked
+
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the current stable Rust
+        run: rustup update stable --no-self-update && rustup default stable
+
+      - name: Read the version; a tag has to match it
+        shell: bash
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | sed 's/.*"\(.*\)".*/\1/')
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build the program
+        run: cargo build --release --locked
+
+      # The entry asks Windows to start CleanCraft as administrator.
+      - name: Make the Start menu entry
+        shell: pwsh
+        run: ./wix/make-shortcut.ps1 -Output target/shortcut/CleanCraft.lnk
+
+      - name: Build the installer
+        shell: bash
+        run: |
+          mkdir -p dist
+          cargo install cargo-wix --locked
+          cargo wix --no-build --nocapture --culture en-us --output "dist/cleancraft-$VERSION-windows-x64.msi"
+
+      # Runs the installer on this throw-away machine: the program file and
+      # the Start menu entry have to exist afterwards, and be gone again
+      # after the uninstall.
+      - name: Install test (program file, Start menu entry, uninstall)
+        shell: pwsh
+        run: |
+          $msi = (Get-ChildItem dist -Filter *.msi | Select-Object -First 1).FullName
+          $exe = Join-Path $env:ProgramFiles 'CleanCraft\cleancraft.exe'
+          $link = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\CleanCraft.lnk'
+          $install = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /l*v install.log" -Wait -PassThru
+          if ($install.ExitCode -ne 0) {
+            Get-Content install.log -Tail 80
+            throw "Install failed with code $($install.ExitCode)"
+          }
+          foreach ($path in $exe, $link) {
+            if (-not (Test-Path $path)) { throw "Missing after install: $path" }
+            Write-Host "Present after install: $path"
+          }
+          $flags = [BitConverter]::ToUInt32([IO.File]::ReadAllBytes($link), 0x14)
+          if (-not ($flags -band 0x2000)) { throw "The Start menu entry does not ask for administrator rights" }
+          $target = (New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath
+          if ([Environment]::ExpandEnvironmentVariables($target) -ne $exe) { throw "The Start menu entry points to $target" }
+          Write-Host "The Start menu entry starts $target as administrator."
+          $remove = Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($remove.ExitCode -ne 0) { throw "Uninstall failed with code $($remove.ExitCode)" }
+          foreach ($path in $exe, $link) {
+            if (Test-Path $path) { throw "Left behind after uninstall: $path" }
+          }
+          Write-Host "Uninstall left nothing behind."
+
+      - name: Portable copy, program file and checksums
+        shell: bash
+        run: |
+          mkdir -p dist/portable
+          cp target/release/cleancraft.exe LICENSE-MIT LICENSE-APACHE THIRD-PARTY.md ATTRIBUTION.md README.md dist/portable/
+          cp assets/fonts/inter/OFL.txt dist/portable/OFL-Inter.txt
+          cp assets/icons/lucide/LICENSE dist/portable/LICENSE-Lucide.txt
+          (cd dist/portable && 7z a "../cleancraft-$VERSION-windows-x64-portable.zip" . > /dev/null)
+          rm -r dist/portable
+          cp target/release/cleancraft.exe "dist/cleancraft-$VERSION-windows-x64.exe"
+          (cd dist && sha256sum cleancraft-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Keep the files
+        uses: actions/upload-artifact@v4
+        with:
+          name: cleancraft-files
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cleancraft-files
+          path: dist
+
+      - name: Check the files against their sums
+        run: cd dist && sha256sum --check SHA256SUMS.txt
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "CleanCraft ${GITHUB_REF_NAME#v}" --verify-tag --generate-notes

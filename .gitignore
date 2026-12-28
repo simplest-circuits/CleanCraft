@@ -1,0 +1,11 @@
+# Build output
+/target/
+/dist/
+
+# Pictures taken while checking the program; they can show what is on a PC
+/shots/
+
+# Working notes of the withdrawn version 0.1.0 (see docs/PROVENANCE.md).
+# They were never part of this repository and are not a source of 0.2.0.
+/MECHANICS.md
+/mechanics.json

@@ -1,0 +1,565 @@
+# German (de) interface catalog for CleanCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+#   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
+#            word is a label that tells apart two meanings of the same English.
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
+#            order), and a trailing "…" in one needs one in the other.
+#   @plural  English `one|other`; the translation lists this language's plural forms, `|`-separated.
+#   Lines starting with # and blank lines are ignored. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary. No other product's localisation, string table or translated UI was
+# consulted or copied; add entries the same way.
+
+# The language's own name.
+@id	language.name	Deutsch
+
+# Texts of the interface, in the order of the English text.
+	(32-bit view)	(32-Bit-Ansicht)
+	(Default)	(Standard)
+	35 passes, Gutmann 1996 pattern table	35 Durchgänge, Mustertabelle nach Gutmann 1996
+	A browser that is not found by itself can be added by its data folder. The browser shows that folder on its “about” page as the parent of the profile path.	Ein Browser, der nicht von selbst gefunden wird, kann über seinen Datenordner hinzugefügt werden. Der Browser zeigt diesen Ordner auf seiner „about“-Seite als übergeordneten Ordner des Profilpfads an.
+	A PC clean-up program for Windows 10 and 11. It works on this PC only: it makes no network connection, has no background service and does not update itself.	Ein Programm zum Aufräumen des PCs für Windows 10 und 11. Es arbeitet nur auf diesem PC: Es stellt keine Netzwerkverbindung her, hat keinen Hintergrunddienst und aktualisiert sich nicht selbst.
+	A scan only reads. Nothing is removed before you confirm it.	Ein Scan liest nur. Nichts wird entfernt, bevor Sie es bestätigen.
+	A scan only reads. Nothing is removed before you press the button that says so.	Ein Scan liest nur. Nichts wird entfernt, bevor Sie die entsprechende Schaltfläche drücken.
+	About and help	Info und Hilfe
+	About registry cleaning	Über das Bereinigen der Registrierung
+	Access-control lists of a deleted key are not saved; a restored key inherits those of its parent key.	Zugriffssteuerungslisten eines gelöschten Schlüssels werden nicht gesichert; ein wiederhergestellter Schlüssel erbt die seines übergeordneten Schlüssels.
+	Account:	Konto:
+	Add	Hinzufügen
+	Add a browser folder…	Browserordner hinzufügen…
+	Add a site by name:	Website nach Namen hinzufügen:
+	Add files or a folder with the buttons above. Dragging them here from Explorer does not work while CleanCraft runs with administrator rights: Windows does not pass them on to such a window.	Fügen Sie Dateien oder einen Ordner über die Schaltflächen oben hinzu. Das Ziehen aus dem Explorer funktioniert nicht, solange CleanCraft mit Administratorrechten ausgeführt wird: Windows gibt die Dateien an ein solches Fenster nicht weiter.
+	Add files…	Dateien hinzufügen…
+	Add folder…	Ordner hinzufügen…
+	Add the demo files	Demodateien hinzufügen
+	Age limit for dumps	Mindestalter für Speicherabbilder
+	Age limit for error reports and logs	Mindestalter für Fehlerberichte und Protokolle
+	Age limit for temporary files	Mindestalter für temporäre Dateien
+	All CleanCraft data was deleted. This session continues with the default settings; files are written again when you change a setting or clean something.	Alle CleanCraft-Daten wurden gelöscht. Diese Sitzung läuft mit den Standardeinstellungen weiter; Dateien werden erst wieder geschrieben, wenn Sie eine Einstellung ändern oder etwas bereinigen.
+	All programs	Alle Programme
+	All recorded numbers are deleted. Settings and undo backups are not touched.	Alle aufgezeichneten Zahlen werden gelöscht. Einstellungen und Sicherungen bleiben unberührt.
+	All settings go back to their defaults, including the list of sites to keep and the extra browser folders. Statistics and undo backups are not deleted.	Alle Einstellungen werden auf die Standardwerte zurückgesetzt, auch die Liste der beizubehaltenden Websites und die zusätzlichen Browserordner. Statistik und Sicherungen werden nicht gelöscht.
+	All time	Gesamt
+	Another task is still running.	Ein anderer Vorgang läuft noch.
+	Another uninstaller is still running	Ein anderes Deinstallationsprogramm läuft noch
+	Appearance	Darstellung
+	Application paths	Anwendungspfade
+	Applied each time CleanCraft is opened. “Never” keeps every backup until you delete it.	Wird bei jedem Öffnen von CleanCraft angewendet. „Nie“ behält jede Sicherung, bis Sie sie löschen.
+	Archived error reports	Archivierte Fehlerberichte
+	Archived Windows error reports	Archivierte Windows-Fehlerberichte
+	Automatic (language of Windows)	Automatisch (Sprache von Windows)
+	Automatic clean-up	Automatische Bereinigung
+	Automatic clean-up interval	Abstand der automatischen Bereinigung
+	Automatic clean-up running…	Automatische Bereinigung läuft…
+	Automatic clean-up:	Automatische Bereinigung:
+	Back up and remove	Sichern und entfernen
+	Backup of {date}	Sicherung vom {date}
+	Backup:	Sicherung:
+	Before anything is removed, a backup is written to a new folder in {folder}. If the backup cannot be written and read back, nothing is removed. You can put the entries back in the undo centre.	Bevor etwas entfernt wird, wird eine Sicherung in einen neuen Ordner in {folder} geschrieben. Wenn die Sicherung nicht geschrieben und zurückgelesen werden kann, wird nichts entfernt. Unter „Rückgängig machen“ können Sie die Einträge wiederherstellen.
+	Broken registry entries	Fehlerhafte Registrierungseinträge
+	Broken shortcuts	Fehlerhafte Verknüpfungen
+	Browser caches	Browsercaches
+	Browser clean-up	Browserbereinigung
+	Browser in {folder}	Browser in {folder}
+	browser is running	Browser wird ausgeführt
+	Browsing history	Browserverlauf
+	By feature	Nach Funktion
+	Cache	Cache
+	Cache of Microsoft Teams	Cache von Microsoft Teams
+	Cache of npm (Node.js packages)	Cache von npm (Node.js-Pakete)
+	Cache of pip (Python packages)	Cache von pip (Python-Pakete)
+	Caches of NuGet (.NET packages)	Caches von NuGet (.NET-Pakete)
+	Can be freed	Kann freigegeben werden
+	Can be started here ({n})	Hier startbar ({n})
+	Cancel	Abbrechen
+	Categories rated “safe” are rebuilt by their owner when needed. Categories rated “review first” may hold something you miss later; they are never ticked for you.	Als „sicher“ eingestufte Kategorien werden von ihrem Besitzer bei Bedarf neu angelegt. Als „erst prüfen“ eingestufte Kategorien können etwas enthalten, das Sie später vermissen; sie werden nie für Sie angekreuzt.
+	Changes are saved at once.	Änderungen werden sofort gespeichert.
+	Choose files to shred	Dateien zum Schreddern auswählen
+	Choose folders to shred	Ordner zum Schreddern auswählen
+	Choose the data folder of the browser	Datenordner des Browsers auswählen
+	Clean now — {size}	Jetzt bereinigen — {size}
+	Clean selected	Auswahl bereinigen
+	Clean selected — {size}	Auswahl bereinigen — {size}
+	Clean the selected browser data?	Die ausgewählten Browserdaten bereinigen?
+	Clean the selected categories?	Die ausgewählten Kategorien bereinigen?
+	Clean-up locations registered with Windows	Bei Windows registrierte Bereinigungsorte
+	CleanCraft closes as soon as the current item is finished.	CleanCraft wird geschlossen, sobald das aktuelle Element fertig ist.
+	CleanCraft is running with administrator rights and then starts no other program. The path of the folder is shown so that you can copy it.	CleanCraft wird mit Administratorrechten ausgeführt und startet dann kein anderes Programm. Der Pfad des Ordners wird angezeigt, damit Sie ihn kopieren können.
+	CleanCraft is running with administrator rights, as it does when it is started from its Start menu entry. This way it can clean the locations of Windows that need these rights. It starts no other program except Windows Installer: other uninstallers are not started, folders are not opened and no .reg file is written.	CleanCraft wird mit Administratorrechten ausgeführt, wie beim Start über seinen Startmenüeintrag. So kann es auch die Orte von Windows bereinigen, die diese Rechte erfordern. Außer Windows Installer startet es kein anderes Programm: Andere Deinstallationsprogramme werden nicht gestartet, Ordner werden nicht geöffnet und es wird keine .reg-Datei geschrieben.
+	CleanCraft keeps its settings, statistics, undo backups and log in {folder}.	CleanCraft bewahrt Einstellungen, Statistik, Sicherungen und Protokoll in {folder} auf.
+	CleanCraft never asks for administrator rights itself. Rows marked “needs administrator rights” are left alone. To include them, close CleanCraft and start it again from the Start menu entry of the installed version, which starts it with administrator rights, or with “Run as administrator” from the right-click menu of its icon.	CleanCraft fordert selbst nie Administratorrechte an. Zeilen mit dem Vermerk „erfordert Administratorrechte“ bleiben unberührt. Um sie einzubeziehen, schließen Sie CleanCraft und starten Sie es erneut: über den Startmenüeintrag der installierten Version, der es mit Administratorrechten startet, oder über „Als Administrator ausführen“ im Kontextmenü des Programmsymbols.
+	CleanCraft starts the program's own uninstaller. It does not remove programs itself and does not search for leftovers.	CleanCraft startet das eigene Deinstallationsprogramm des Programms. Es entfernt Programme nicht selbst und sucht nicht nach Resten.
+	Cleaning…	Bereinigen…
+	Clear	Leeren
+	Clear list	Liste leeren
+	Close	Schließen
+	Close message: {text}	Meldung schließen: {text}
+	Close result	Ergebnis schließen
+	Close the result of the automatic clean-up	Ergebnis der automatischen Bereinigung schließen
+	Close window	Fenster schließen
+	cloud placeholder (the data is not on this disk)	Cloudplatzhalter (die Daten liegen nicht auf diesem Datenträger)
+	complete	vollständig
+	Continue without restore point	Ohne Wiederherstellungspunkt fortfahren
+	Cookies	Cookies
+	Cookies of these sites and of their sub-domains are not removed. The list is empty until you add a site.	Cookies dieser Websites und ihrer Subdomänen werden nicht entfernt. Die Liste ist leer, bis Sie eine Website hinzufügen.
+	Cookies of these sites are not removed.	Cookies dieser Websites werden nicht entfernt.
+	Copies of web content that a browser loads again when it needs them.	Kopien von Webinhalten, die ein Browser bei Bedarf erneut lädt.
+	Copy folder path	Ordnerpfad kopieren
+	Copyright:	Urheberrecht:
+	Crash dumps of programs	Absturzabbilder von Programmen
+	Create a Windows restore point first	Zuerst einen Windows-Wiederherstellungspunkt erstellen
+	damaged	beschädigt
+	Dark	Dunkel
+	Data	Daten
+	Data folders of Chromium-based browsers that were added by hand.	Datenordner Chromium-basierter Browser, die von Hand hinzugefügt wurden.
+	Data kept by CleanCraft	Von CleanCraft aufbewahrte Daten
+	Data shredder	Datenschredder
+	Data stored in a sync account is not removed and may come back.	Daten, die in einem Synchronisierungskonto gespeichert sind, werden nicht entfernt und können zurückkommen.
+	Data:	Daten:
+	Date	Datum
+	Default shredder method	Standardmethode des Datenschredders
+	Delete all CleanCraft data?	Alle CleanCraft-Daten löschen?
+	Delete all CleanCraft data…	Alle CleanCraft-Daten löschen…
+	Delete all data	Alle Daten löschen
+	Delete backup	Sicherung löschen
+	Delete backup…	Sicherung löschen…
+	Delete permanently	Endgültig löschen
+	Delete this backup?	Diese Sicherung löschen?
+	Delete undo backups older than	Sicherungen löschen, die älter sind als
+	Deletion is permanent. Files are not moved to the recycle bin, because the purpose is to free space.	Das Löschen ist endgültig. Dateien werden nicht in den Papierkorb verschoben, denn es soll Speicherplatz frei werden.
+	Demo data	Demodaten
+	Demo mode only accepts files inside the demo data.	Der Demomodus nimmt nur Dateien innerhalb der Demodaten an.
+	Demo mode only accepts folders inside the demo data.	Der Demomodus nimmt nur Ordner innerhalb der Demodaten an.
+	Demo mode: everything shown here is invented demo data. Nothing on this PC is read or changed. “{alias}” stands for a temporary folder that is removed when this window closes.	Demomodus: Alles, was hier angezeigt wird, sind erfundene Demodaten. Auf diesem PC wird nichts gelesen oder geändert. „{alias}“ steht für einen temporären Ordner, der beim Schließen dieses Fensters entfernt wird.
+	Demo mode: no program is started. The row only shows “uninstaller running” for a few seconds.	Demomodus: Es wird kein Programm gestartet. Die Zeile zeigt nur einige Sekunden lang „Deinstallation läuft“ an.
+	Details	Details
+	Details of the cache files	Details zu den Cachedateien
+	Details of {name}	Details zu {name}
+	Disk clean-up	Datenträgerbereinigung
+	Done	Fertig
+	Download history	Downloadverlauf
+	Edit on the browser page	Auf der Browserseite bearbeiten
+	Edit…	Bearbeiten…
+	Entries	Einträge
+	Entry	Eintrag
+	Everything in the recycle bin of the selected drives is deleted for good.	Alles im Papierkorb der ausgewählten Laufwerke wird endgültig gelöscht.
+	exists again — not overwritten	wieder vorhanden — nicht überschrieben
+	Extra browser folders	Zusätzliche Browserordner
+	Feature	Funktion
+	File associations of the current user	Dateizuordnungen des aktuellen Benutzers
+	Files:	Dateien:
+	Finds shortcuts on the desktop, in the start menu and in “Send to” whose target no longer exists. Nothing is ticked for you.	Findet Verknüpfungen auf dem Desktop, im Startmenü und in „Senden an“, deren Ziel nicht mehr vorhanden ist. Nichts wird für Sie angekreuzt.
+	Finds what is safe to remove: temporary files, archived error reports and browser caches. A scan only reads; nothing is removed before you press “Clean now”.	Findet, was sich gefahrlos entfernen lässt: temporäre Dateien, archivierte Fehlerberichte und Browsercaches. Ein Scan liest nur; nichts wird entfernt, bevor Sie „Jetzt bereinigen“ drücken.
+	Folder	Ordner
+	Follow Windows	Wie Windows
+	For all accounts of this PC	Für alle Konten dieses PCs
+	For this account	Für dieses Konto
+	Found in all ready categories	In allen bereiten Kategorien gefunden
+	Free disk space: wiping it is not offered.	Freier Speicherplatz: Das Überschreiben wird nicht angeboten.
+	Freed	Freigegeben
+	Freed so far	Bisher freigegeben
+	Freed {size}	{size} freigegeben
+	freed {size}, removed {removed}, skipped {skipped}	{size} freigegeben, {removed} entfernt, {skipped} übersprungen
+	Freed:	Freigegeben:
+	Hide details	Details ausblenden
+	Hide files	Dateien ausblenden
+	Hide the files of {name}	Dateien ausblenden: {name}
+	How CleanCraft works	So arbeitet CleanCraft
+	I understand	Ich habe verstanden
+	Icon, fonts and other assets	Symbol, Schriften und andere Bestandteile
+	In this version, Firefox gets cache and cookies only; its browsing history and download history are not cleaned.	In dieser Version werden bei Firefox nur Cache und Cookies bereinigt, nicht der Browserverlauf und der Downloadverlauf.
+	in use	wird verwendet
+	in use by another program	wird von einem anderen Programm verwendet
+	Installed on	Installiert am
+	Items removed	Entfernte Elemente
+	Items removed:	Entfernte Elemente:
+	Items skipped	Übersprungene Elemente
+	Items skipped:	Übersprungene Elemente:
+	Keep	Behalten
+	Keep {site}	{site} beibehalten
+	Key	Schlüssel
+	Key:	Schlüssel:
+	Kind	Art
+	Language	Sprache
+	Last 30 days	Letzte 30 Tage
+	Last automatic clean-up: {date}	Letzte automatische Bereinigung: {date}
+	Last changed	Zuletzt geändert
+	Last clean-up	Letzte Bereinigung
+	Legacy Windows internet cache	Älterer Internetcache von Windows
+	Licence:	Lizenz:
+	Light	Hell
+	Limits of browser clean-up	Grenzen der Browserbereinigung
+	Limits of the data shredder	Grenzen des Datenschredders
+	link	symbolischer Link
+	Lists files that Windows and programs left behind. Safe categories start ticked; categories marked “review first” are for you to decide.	Listet Dateien auf, die Windows und Programme zurückgelassen haben. Sichere Kategorien sind anfangs angekreuzt; über Kategorien mit dem Vermerk „erst prüfen“ entscheiden Sie selbst.
+	Lists registry entries that point to a file that no longer exists. Nothing is ticked for you.	Listet Registrierungseinträge auf, die auf eine nicht mehr vorhandene Datei verweisen. Nichts wird für Sie angekreuzt.
+	location not usable	Speicherort nicht verwendbar
+	Looking at the files…	Die Dateien werden geprüft…
+	Maximize	Maximieren
+	Memory dumps of Windows	Speicherabbilder von Windows
+	method used: {method}	verwendete Methode: {method}
+	Method:	Methode:
+	Minimize	Minimieren
+	Missing target	Fehlendes Ziel
+	moved	verschoben
+	Moved to the undo store:	In den Sicherungsspeicher verschoben:
+	Name	Name
+	Name or publisher	Name oder Herausgeber
+	needs administrator rights	erfordert Administratorrechte
+	Never	Nie
+	No .reg file was written: CleanCraft is running with administrator rights and then starts no other program. The backup itself is complete.	Es wurde keine .reg-Datei geschrieben: CleanCraft wird mit Administratorrechten ausgeführt und startet dann kein anderes Programm. Die Sicherung selbst ist vollständig.
+	No broken registry entry was found.	Es wurde kein fehlerhafter Registrierungseintrag gefunden.
+	No broken shortcut was found.	Es wurde keine fehlerhafte Verknüpfung gefunden.
+	No file is on the list.	Die Liste enthält keine Datei.
+	No files.	Keine Dateien.
+	No further sites with cookies were found.	Es wurden keine weiteren Websites mit Cookies gefunden.
+	No items.	Keine Elemente.
+	No profile found.	Kein Profil gefunden.
+	No program matches the search.	Kein Programm passt zur Suche.
+	No program of this list can be started here.	Kein Programm dieser Liste lässt sich hier starten.
+	No restore point	Kein Wiederherstellungspunkt
+	No site is kept.	Keine Website wird beibehalten.
+	No supported browser was found. A Chromium-based browser can be added by its data folder below.	Es wurde kein unterstützter Browser gefunden. Ein Chromium-basierter Browser kann unten über seinen Datenordner hinzugefügt werden.
+	None yet	Noch keine
+	not available	nicht verfügbar
+	Not available in demo mode.	Im Demomodus nicht verfügbar.
+	Not available in demo mode: the folder picker of Windows would show this PC.	Im Demomodus nicht verfügbar: Die Ordnerauswahl von Windows würde diesen PC zeigen.
+	Not moved:	Nicht verschoben:
+	not on a local drive	nicht auf einem lokalen Laufwerk
+	Not read, because the browser is running: {names}	Nicht gelesen, weil der Browser ausgeführt wird: {names}
+	not removed	nicht entfernt
+	Not removed:	Nicht entfernt:
+	Not scanned yet	Noch nicht gescannt
+	Not shredded:	Nicht geschreddert:
+	not useful on this drive	auf diesem Laufwerk nicht sinnvoll
+	nothing found	nichts gefunden
+	Nothing is written to the registry or to the program folder. The log holds times, counts, sizes and error codes; it holds a path only for an item that failed. Nothing is ever sent anywhere.	In die Registrierung und in den Programmordner wird nichts geschrieben. Das Protokoll enthält Zeiten, Anzahlen, Größen und Fehlercodes; einen Pfad enthält es nur für ein Element, bei dem ein Fehler auftrat. Es wird nie etwas irgendwohin gesendet.
+	Nothing to clean	Nichts zu bereinigen
+	Nothing was cleaned in the last 12 months.	In den letzten 12 Monaten wurde nichts bereinigt.
+	Nothing was cleaned.	Es wurde nichts bereinigt.
+	Nothing was removed so far. You can continue without a restore point; the backup for the undo centre is written in either case.	Bisher wurde nichts entfernt. Sie können ohne Wiederherstellungspunkt fortfahren; die Sicherung für „Rückgängig machen“ wird in jedem Fall geschrieben.
+	Nothing was removed. {reason}	Es wurde nichts entfernt. {reason}
+	Off: nothing is cleaned unless you press a button. There is no background service and no scheduled task.	Aus: Es wird nichts bereinigt, solange Sie keine Schaltfläche drücken. Es gibt keinen Hintergrunddienst und keine geplante Aufgabe.
+	Old Windows servicing and update logs	Alte Wartungs- und Updateprotokolle von Windows
+	Older error reports that Windows keeps in its archive.	Ältere Fehlerberichte, die Windows in seinem Archiv aufbewahrt.
+	Older files that programs left in your temporary folder.	Ältere Dateien, die Programme in Ihrem temporären Ordner zurückgelassen haben.
+	On	Ein
+	On any drive, earlier copies and the file's name can remain where the shredder cannot reach, for example in shadow copies, in backups and in the file system's journal.	Auf jedem Laufwerk können frühere Kopien und der Name der Datei dort zurückbleiben, wo der Schredder nicht hinkommt, zum Beispiel in Schattenkopien, in Sicherungen und im Journal des Dateisystems.
+	On any drive, earlier copies can remain where the shredder cannot reach: in shadow copies and restore points, in blocks the drive has remapped, in backups, cloud copies and temporary copies made by programs.	Auf jedem Laufwerk können frühere Kopien dort bleiben, wo der Schredder nicht hinkommt: in Schattenkopien und Wiederherstellungspunkten, in Blöcken, die das Laufwerk ausgelagert hat, in Sicherungen, Cloudkopien und temporären Kopien von Programmen.
+	On flash storage (SSDs, USB sticks, memory cards) overwriting a file does not reliably remove the old data: the drive keeps spare cells and moves data around by itself, so earlier copies can stay out of reach of any program. Several passes do not help there and only wear the drive.	Auf Flashspeicher (SSDs, USB-Sticks, Speicherkarten) entfernt das Überschreiben einer Datei die alten Daten nicht zuverlässig: Das Laufwerk hält Reservezellen vor und verschiebt Daten selbstständig, sodass frühere Kopien für jedes Programm unerreichbar bleiben können. Mehrere Durchgänge helfen dort nicht und nutzen das Laufwerk nur ab.
+	On SSDs, USB sticks and memory cards overwriting a file does not reliably remove the old data, and several passes do not help there.	Auf SSDs, USB-Sticks und Speicherkarten entfernt das Überschreiben einer Datei die alten Daten nicht zuverlässig, und mehrere Durchgänge helfen dort nicht.
+	On: Windows draws the title bar and the frame of the window. Off: CleanCraft's own bar at the top is the title bar, as in the ArtCraft apps.	Ein: Windows zeichnet die Titelleiste und den Rahmen des Fensters. Aus: Die eigene Leiste von CleanCraft am oberen Rand ist die Titelleiste, wie in den ArtCraft-Anwendungen.
+	One pass, random data	Ein Durchgang, Zufallsdaten
+	One pass, zeros (default)	Ein Durchgang, Nullen (Standard)
+	Only cookies are removed; other data that sites store stays.	Es werden nur Cookies entfernt; andere Daten, die Websites speichern, bleiben erhalten.
+	Open folder	Ordner öffnen
+	Open undo centre	„Rückgängig machen“ öffnen
+	Open “{page}”	„{page}“ öffnen
+	Other Chromium-based browsers	Andere Chromium-basierte Browser
+	Overwrites the files you choose and then deletes them, so that ordinary undelete tools cannot bring them back from a hard disk.	Überschreibt die ausgewählten Dateien und löscht sie anschließend, sodass gewöhnliche Wiederherstellungsprogramme sie von einer Festplatte nicht zurückholen können.
+	Overwritten:	Überschrieben:
+	Page icons of visited sites stay, because the icon store is shared with bookmarks.	Seitensymbole besuchter Websites bleiben erhalten, weil der Symbolspeicher mit den Lesezeichen geteilt wird.
+	partly restored	teilweise wiederhergestellt
+	Pass {pass} of {passes} — {done} of {total}	Durchgang {pass} von {passes} — {done} von {total}
+	Path	Pfad
+	pending	ausstehend
+	Profile “{name}”	Profil „{name}“
+	Programs	Programme
+	Programs started at sign-in	Beim Anmelden gestartete Programme
+	protected location	geschützter Speicherort
+	Publisher	Herausgeber
+	Queued Windows error reports	Windows-Fehlerberichte in der Warteschlange
+	Quick clean	Schnellbereinigung
+	Read all limits in “About and help”	Alle Grenzen unter „Info und Hilfe“ lesen
+	Reading the backups…	Die Sicherungen werden gelesen…
+	Reading the list of programs…	Die Programmliste wird gelesen…
+	Reading…	Lesen…
+	Reason:	Grund:
+	Rebuilt by its owner when needed; holds no settings, sign-ins or documents.	Wird vom Besitzer bei Bedarf neu angelegt; enthält keine Einstellungen, Anmeldungen oder Dokumente.
+	Recycle bin	Papierkorb
+	registry	Registrierung
+	Registry entries	Registrierungseinträge
+	Removal	Entfernung
+	Remove	Entfernen
+	Remove from list	Aus der Liste entfernen
+	Remove selected ({n})	Auswahl entfernen ({n})
+	Remove {name} from the list	{name} aus der Liste entfernen
+	Removed	Entfernt
+	removed	entfernt
+	Removed registry entries and shortcuts are kept here as backups and can be put back. Disk clean-up, browser clean-up and shredding cannot be undone.	Entfernte Registrierungseinträge und Verknüpfungen werden hier als Sicherungen aufbewahrt und können wiederhergestellt werden. Datenträgerbereinigung, Browserbereinigung und Schreddern lassen sich nicht rückgängig machen.
+	Removed rows are overwritten and the database is compacted, but copies may remain elsewhere on the disk.	Entfernte Zeilen werden überschrieben und die Datenbank wird komprimiert; an anderer Stelle des Datenträgers können aber Kopien bleiben.
+	Removed:	Entfernt:
+	Removes cache, cookies, browsing history and download history of the browsers found on this PC. Only the cache starts ticked.	Entfernt Cache, Cookies, Browserverlauf und Downloadverlauf der Browser, die auf diesem PC gefunden wurden. Nur der Cache ist anfangs angekreuzt.
+	Removes everything that is ticked. Deletion is permanent; the files are not moved to the recycle bin.	Entfernt alles, was angekreuzt ist. Das Löschen ist endgültig; die Dateien werden nicht in den Papierkorb verschoben.
+	Removing CleanCraft from the PC leaves this folder in place.	Wenn CleanCraft vom PC entfernt wird, bleibt dieser Ordner bestehen.
+	Reset settings	Einstellungen zurücksetzen
+	Reset settings?	Einstellungen zurücksetzen?
+	Reset settings…	Einstellungen zurücksetzen…
+	Reset statistics	Statistik zurücksetzen
+	Reset statistics?	Statistik zurücksetzen?
+	Reset statistics…	Statistik zurücksetzen…
+	Restore	Wiederherstellung
+	Restore all	Alle wiederherstellen
+	Restore down	Verkleinern
+	Restore selected ({n})	Auswahl wiederherstellen ({n})
+	restored	wiederhergestellt
+	Restoring…	Wiederherstellen…
+	Result	Ergebnis
+	Result of the automatic clean-up	Ergebnis der automatischen Bereinigung
+	Review details	Details prüfen
+	review first	erst prüfen
+	Running with administrator rights	Wird mit Administratorrechten ausgeführt
+	Running with standard rights	Wird mit Standardrechten ausgeführt
+	Runs	Läufe
+	safe	sicher
+	Saved passwords, bookmarks, extensions and settings of browsers.	Gespeicherte Kennwörter, Lesezeichen, Erweiterungen und Einstellungen von Browsern.
+	Scan	Scannen
+	Scan again	Erneut scannen
+	Scanning…	Scannen…
+	Search:	Suchen:
+	Select	Auswählen
+	Select a backup to see its entries.	Wählen Sie eine Sicherung aus, um ihre Einträge zu sehen.
+	Selected	Ausgewählt
+	Settings	Einstellungen
+	Settings, statistics, the log and all undo backups are deleted.	Einstellungen, Statistik, Protokoll und alle Sicherungen werden gelöscht.
+	Shared file counters	Zähler für gemeinsam genutzte Dateien
+	Shortcut	Verknüpfung
+	Shortcuts	Verknüpfungen
+	shortcuts	Verknüpfungen
+	Show details	Details anzeigen
+	Show files	Dateien anzeigen
+	Show the files of {name}	Dateien anzeigen: {name}
+	Shred	Schreddern
+	Shred these files?	Diese Dateien schreddern?
+	Shredded:	Geschreddert:
+	Shredding…	Schreddern…
+	Shred… ({n})	Schreddern… ({n})
+	Sites to keep	Beizubehaltende Websites
+	Sites to keep… ({n})	Beizubehaltende Websites… ({n})
+	Sites with cookies	Websites mit Cookies
+	Size	Größe
+	skipped — close {name} and scan again	übersprungen — schließen Sie {name} und scannen Sie erneut
+	Slow: Windows saves the whole registry. Windows may skip it if a restore point was made in the last 24 hours.	Langsam: Windows sichert die gesamte Registrierung. Windows kann den Punkt auslassen, wenn in den letzten 24 Stunden bereits ein Wiederherstellungspunkt erstellt wurde.
+	Sort by this column	Nach dieser Spalte sortieren
+	Sorted by this column, ascending. Click to reverse.	Nach dieser Spalte aufsteigend sortiert. Klicken Sie, um die Reihenfolge umzukehren.
+	Sorted by this column, descending. Click to reverse.	Nach dieser Spalte absteigend sortiert. Klicken Sie, um die Reihenfolge umzukehren.
+	Source code:	Quellcode:
+	Space freed	Freigegebener Speicher
+	space freed	freigegebener Speicher
+	Space freed per month, last 12 months	Freigegebener Speicher pro Monat, letzte 12 Monate
+	Start the uninstaller of {name}?	Das Deinstallationsprogramm von {name} starten?
+	Start uninstaller	Deinstallationsprogramm starten
+	Started from the Start menu entry of the installed version, CleanCraft runs with administrator rights. While it does, it starts no other program except Windows Installer: other uninstallers are not started, folders are not opened and no .reg file is written.	Über den Startmenüeintrag der installierten Version gestartet, wird CleanCraft mit Administratorrechten ausgeführt. Solange das so ist, startet es außer Windows Installer kein anderes Programm: Andere Deinstallationsprogramme werden nicht gestartet, Ordner werden nicht geöffnet und es wird keine .reg-Datei geschrieben.
+	State	Zustand
+	Statistics	Statistik
+	Stop	Anhalten
+	Stopping after the current item…	Wird nach dem aktuellen Element angehalten…
+	Teams starts more slowly next time and its diagnostic logs are deleted.	Teams startet beim nächsten Mal langsamer und seine Diagnoseprotokolle werden gelöscht.
+	Temporary files	Temporäre Dateien
+	Temporary files are only listed when they have not been changed for this long.	Temporäre Dateien werden nur aufgelistet, wenn sie so lange nicht geändert wurden.
+	Temporary files of the current user	Temporäre Dateien des aktuellen Benutzers
+	Temporary files of Windows and services	Temporäre Dateien von Windows und Diensten
+	The author of this method wrote that modern drives never need all 35 passes.	Der Autor dieser Methode schrieb, dass moderne Laufwerke nie alle 35 Durchgänge brauchen.
+	The automatic clean-up ended unexpectedly.	Die automatische Bereinigung wurde unerwartet beendet.
+	The backup is deleted permanently. Its entries can then no longer be restored.	Die Sicherung wird endgültig gelöscht. Ihre Einträge können danach nicht mehr wiederhergestellt werden.
+	The CleanCraft authors	Die CleanCraft-Autoren
+	The demo data could not be removed completely. Look for a folder whose name starts with “cleancraft-demo-” in the temporary folder.	Die Demodaten konnten nicht vollständig entfernt werden. Suchen Sie im temporären Ordner nach einem Ordner, dessen Name mit „cleancraft-demo-“ beginnt.
+	the drive is read-only	das Laufwerk ist schreibgeschützt
+	the file has more than one name (hard links)	die Datei hat mehr als einen Namen (feste Verknüpfungen)
+	The file's name and the fact that it existed can remain in the file system's change journal and in freed file-table entries. Very small files can be stored inside the file table itself; it is not documented whether an overwrite always reaches them.	Der Name der Datei und die Tatsache, dass es sie gab, können im Änderungsjournal des Dateisystems und in freigegebenen Einträgen der Dateitabelle erhalten bleiben. Sehr kleine Dateien können in der Dateitabelle selbst gespeichert sein; es ist nicht dokumentiert, ob ein Überschreiben sie immer erreicht.
+	The list is part of the program in English, as its authors publish it.	Die Liste ist Teil des Programms und steht auf Englisch da, so wie ihre Autoren sie veröffentlichen.
+	The programs that are installed on this PC, as Windows lists them.	Die Programme, die auf diesem PC installiert sind, so wie Windows sie auflistet.
+	The run was cancelled. What had been removed by then stays removed.	Der Lauf wurde abgebrochen. Was bis dahin entfernt wurde, bleibt entfernt.
+	The run was cancelled. What had been restored by then stays restored.	Der Lauf wurde abgebrochen. Was bis dahin wiederhergestellt wurde, bleibt wiederhergestellt.
+	The run was cancelled. What had been shredded by then is gone.	Der Lauf wurde abgebrochen. Was bis dahin geschreddert wurde, ist verloren.
+	The scan found nothing in the safe categories.	Der Scan hat in den sicheren Kategorien nichts gefunden.
+	The scan looks at the safe categories only and changes nothing.	Der Scan betrachtet nur die sicheren Kategorien und ändert nichts.
+	The settings file could not be read. This session starts with the default settings.	Die Einstellungsdatei konnte nicht gelesen werden. Diese Sitzung beginnt mit den Standardeinstellungen.
+	The settings file was written by another version of CleanCraft. It is left unchanged; this session uses the default settings and does not save changes to them.	Die Einstellungsdatei wurde von einer anderen Version von CleanCraft geschrieben. Sie bleibt unverändert; diese Sitzung verwendet die Standardeinstellungen und speichert Änderungen daran nicht.
+	The shortcuts are moved to CleanCraft's undo store and can be put back from the undo centre.	Die Verknüpfungen werden in den Sicherungsspeicher von CleanCraft verschoben und können unter „Rückgängig machen“ wiederhergestellt werden.
+	The shredder is meant to make ordinary undelete tools fail on a hard disk. For sensitive data on SSDs the reliable measures are full-drive encryption from the start or the drive's built-in sanitize command; CleanCraft offers neither.	Der Schredder soll erreichen, dass gewöhnliche Wiederherstellungsprogramme auf einer Festplatte scheitern. Für vertrauliche Daten auf SSDs sind die zuverlässigen Maßnahmen eine Verschlüsselung des gesamten Laufwerks von Anfang an oder der eingebaute Löschbefehl des Laufwerks; CleanCraft bietet keines von beiden.
+	The shredder is meant to make ordinary undelete tools fail on a hard disk; for sensitive data on an SSD the reliable measure is full-drive encryption from the start.	Der Schredder soll erreichen, dass gewöhnliche Wiederherstellungsprogramme auf einer Festplatte scheitern; für vertrauliche Daten auf einer SSD ist die Verschlüsselung des gesamten Laufwerks von Anfang an die zuverlässige Maßnahme.
+	The statistics file was written by another version of CleanCraft. It is left unchanged; runs of this session are not recorded.	Die Statistikdatei wurde von einer anderen Version von CleanCraft geschrieben. Sie bleibt unverändert; die Läufe dieser Sitzung werden nicht aufgezeichnet.
+	The task ended unexpectedly.	Der Vorgang wurde unerwartet beendet.
+	The task ended unexpectedly. Nothing more was changed. Please scan again.	Der Vorgang wurde unerwartet beendet. Es wurde nichts weiter geändert. Bitte scannen Sie erneut.
+	The undo backups are lost: removed registry entries and shortcuts can then no longer be put back.	Die Sicherungen gehen verloren: Entfernte Registrierungseinträge und Verknüpfungen können danach nicht mehr wiederhergestellt werden.
+	The uninstaller of {name} was not started. {reason}	Das Deinstallationsprogramm von {name} wurde nicht gestartet. {reason}
+	The uninstaller opens in its own window and asks its own questions. It gets the rights CleanCraft has. If Windows reports that it needs administrator rights, CleanCraft does not start it.	Das Deinstallationsprogramm öffnet sich in einem eigenen Fenster und stellt seine eigenen Fragen. Es erhält die Rechte, die CleanCraft hat. Meldet Windows, dass es Administratorrechte benötigt, startet CleanCraft es nicht.
+	The version, the licences, how CleanCraft works and what it never touches.	Die Version, die Lizenzen, wie CleanCraft arbeitet und was es nie anrührt.
+	the warning for this file was not confirmed	die Warnung zu dieser Datei wurde nicht bestätigt
+	The way there: open the Start menu, choose Settings, then Apps, then Installed apps. Find the program in the list and choose Uninstall there.	Der Weg dorthin: Öffnen Sie das Startmenü, wählen Sie „Einstellungen“, dann „Apps“, dann „Installierte Apps“. Suchen Sie das Programm in der Liste und wählen Sie dort „Deinstallieren“.
+	The window could not be opened. CleanCraft needs a graphics driver with Direct3D 12 or Vulkan.	Das Fenster konnte nicht geöffnet werden. CleanCraft braucht einen Grafiktreiber mit Direct3D 12 oder Vulkan.
+	The Windows component store, a previous Windows installation, event logs, the paging and hibernation files, installer and driver folders.	Den Komponentenspeicher von Windows, eine frühere Windows-Installation, Ereignisprotokolle, die Auslagerungs- und die Ruhezustandsdatei, Installer- und Treiberordner.
+	Theme	Design
+	There is no backup yet. A backup is written each time registry entries or shortcuts are removed.	Es gibt noch keine Sicherung. Eine Sicherung wird jedes Mal geschrieben, wenn Registrierungseinträge oder Verknüpfungen entfernt werden.
+	Deletion is permanent. The files are not moved to the recycle bin.	Das Löschen ist endgültig. Die Dateien werden nicht in den Papierkorb verschoben.
+	Third-party components and their licences	Komponenten Dritter und ihre Lizenzen
+	This backup cannot be read, so nothing can be restored from it. You can look at its folder or delete it.	Diese Sicherung kann nicht gelesen werden; deshalb lässt sich nichts daraus wiederherstellen. Sie können ihren Ordner ansehen oder sie löschen.
+	This cannot be undone.	Dies kann nicht rückgängig gemacht werden.
+	This cannot be undone. Only registry and shortcut removals can be put back from the undo centre.	Dies kann nicht rückgängig gemacht werden. Nur entfernte Registrierungseinträge und Verknüpfungen lassen sich unter „Rückgängig machen“ wiederherstellen.
+	This cannot be undone. There is no backup.	Dies kann nicht rückgängig gemacht werden. Es gibt keine Sicherung.
+	Deletion is permanent. The data is not moved to the recycle bin.	Das Löschen ist endgültig. Die Daten werden nicht in den Papierkorb verschoben.
+	This drive's file system may write new data to a new place instead of over the old data.	Das Dateisystem dieses Laufwerks schreibt neue Daten möglicherweise an eine neue Stelle statt über die alten Daten.
+	This folder was not added: it holds no file “Local State” and no profile folder, so it is not the data folder of a Chromium-based browser.	Dieser Ordner wurde nicht hinzugefügt: Er enthält keine Datei „Local State“ und keinen Profilordner und ist daher nicht der Datenordner eines Chromium-basierten Browsers.
+	This looks like flash storage (SSD or USB stick). Overwriting a file there does not reliably remove the old data. One pass is enough; more passes only wear the drive.	Dies sieht nach Flashspeicher aus (SSD oder USB-Stick). Das Überschreiben einer Datei entfernt die alten Daten dort nicht zuverlässig. Ein Durchgang genügt; weitere Durchgänge nutzen das Laufwerk nur ab.
+	This window runs in demo mode with invented data.	Dieses Fenster läuft im Demomodus mit erfundenen Daten.
+	Three passes, random data	Drei Durchgänge, Zufallsdaten
+	Tick to remove this entry	Ankreuzen, um diesen Eintrag zu entfernen
+	To remove this program, use Windows Settings > Apps > Installed apps.	Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+	Total size:	Gesamtgröße:
+	Total:	Gesamt:
+	Undo centre	Rückgängig machen
+	Uninstall entries	Deinstallationseinträge
+	Uninstall {name}…	{name} deinstallieren…
+	uninstaller running	Deinstallation läuft
+	Uninstall…	Deinstallieren…
+	Use system title bar	Systemtitelleiste verwenden
+	Value name	Wertname
+	Value name:	Wertname:
+	Version	Version
+	Version {version}	Version {version}
+	What browser clean-up does not do	Was die Browserbereinigung nicht tut
+	What CleanCraft has cleaned on this PC. Only numbers are kept: no file names, paths, site names or registry data.	Was CleanCraft auf diesem PC bereinigt hat. Es werden nur Zahlen aufbewahrt: keine Dateinamen, Pfade, Websitenamen oder Registrierungsdaten.
+	What CleanCraft never touches	Was CleanCraft nie anrührt
+	What the scan looks at	Was der Scan betrachtet
+	What the shredder can and cannot do	Was der Schredder kann und was nicht
+	will not be shredded: {reason}	wird nicht geschreddert: {reason}
+	Windows	Windows
+	Windows does not need registry cleaning to work well, and Microsoft does not support the use of registry cleaners. Removing a wrong entry can stop a program from working, and such damage is not always repairable. CleanCraft only lists entries that point to a file that no longer exists on a fixed drive of this PC, removes nothing you have not ticked, and writes a backup first that you can restore in the undo centre.	Windows braucht keine Bereinigung der Registrierung, um gut zu funktionieren, und Microsoft unterstützt die Verwendung von Registrierungsbereinigern nicht. Das Entfernen eines falschen Eintrags kann dazu führen, dass ein Programm nicht mehr funktioniert, und ein solcher Schaden lässt sich nicht immer beheben. CleanCraft listet nur Einträge auf, die auf eine Datei verweisen, die auf einem fest eingebauten Laufwerk dieses PCs nicht mehr vorhanden ist, entfernt nichts, was Sie nicht angekreuzt haben, und schreibt vorher eine Sicherung, die Sie unter „Rückgängig machen“ wiederherstellen können.
+	Windows lists no installed programs.	Windows listet keine installierten Programme auf.
+	Windows stores this file in a special way; overwriting may not reach the old data.	Windows speichert diese Datei auf besondere Weise; das Überschreiben erreicht die alten Daten möglicherweise nicht.
+	Windows Update download cache	Downloadcache von Windows Update
+	Windows Update downloads these files again if it still needs them.	Windows Update lädt diese Dateien erneut herunter, wenn es sie noch braucht.
+	Wiping free space is not offered. Windows has its own command for that (cipher /w).	Das Überschreiben von freiem Speicherplatz wird nicht angeboten. Windows hat dafür einen eigenen Befehl (cipher /w).
+	With administrator rights, only Windows Installer uninstallers are started here	Mit Administratorrechten werden hier nur Deinstallationen über Windows Installer gestartet
+	Working…	In Arbeit…
+	You can also drop files and folders onto this window.	Sie können Dateien und Ordner auch auf dieses Fenster ziehen.
+	You may miss this data. Look at the list before you tick it.	Diese Daten könnten Ihnen fehlen. Sehen Sie sich die Liste an, bevor Sie sie ankreuzen.
+	You will be signed out of websites that are not on your keep list.	Sie werden von Websites abgemeldet, die nicht auf Ihrer Liste der beizubehaltenden Websites stehen.
+	Your documents, pictures, music, videos and downloads.	Ihre Dokumente, Bilder, Musik, Videos und Downloads.
+	{context}: Windows error {code}	{context}: Windows-Fehler {code}
+	{context}: {message}	{context}: {message}
+	{done} items	{done} Elemente
+	{done} of {total} items	{done} von {total} Elementen
+	{examined} shortcuts examined, {broken} broken	{examined} Verknüpfungen geprüft, {broken} fehlerhaft
+	{month}: {size}	{month}: {size}
+	{name} cache	Cache von {name}
+	{name} cache — {profile}	Cache von {name} — {profile}
+	{name} is running — close it and scan again	{name} wird ausgeführt — schließen Sie den Browser und scannen Sie erneut
+	{name}: {size}	{name}: {size}
+	{n} in the last 30 days	{n} in den letzten 30 Tagen
+	{n} skipped	{n} übersprungen
+	{shown} of {total} programs	{shown} von {total} Programmen
+
+# Texts with a count.
+@plural	and {n} more|and {n} more	und {n} weiteres|und {n} weitere
+@plural	Each time you open CleanCraft, and at least {n} day has passed since the last automatic clean-up, the safe categories are scanned and cleaned without asking.|Each time you open CleanCraft, and at least {n} days have passed since the last automatic clean-up, the safe categories are scanned and cleaned without asking.	Bei jedem Öffnen von CleanCraft werden die sicheren Kategorien ohne Rückfrage gescannt und bereinigt, sofern seit der letzten automatischen Bereinigung mindestens {n} Tag vergangen ist.|Bei jedem Öffnen von CleanCraft werden die sicheren Kategorien ohne Rückfrage gescannt und bereinigt, sofern seit der letzten automatischen Bereinigung mindestens {n} Tage vergangen sind.
+@plural	in {n} clean-up|in {n} clean-ups	in {n} Bereinigung|in {n} Bereinigungen
+@plural	Remove {n} registry entry?|Remove {n} registry entries?	{n} Registrierungseintrag entfernen?|{n} Registrierungseinträge entfernen?
+@plural	Remove {n} shortcut?|Remove {n} shortcuts?	{n} Verknüpfung entfernen?|{n} Verknüpfungen entfernen?
+@plural	There is {n} undo backup at the moment.|There are {n} undo backups at the moment.	Derzeit gibt es {n} Sicherung.|Derzeit gibt es {n} Sicherungen.
+@plural	Your keep list has {n} site.|Your keep list has {n} sites.	Ihre Liste der beizubehaltenden Websites enthält {n} Website.|Ihre Liste der beizubehaltenden Websites enthält {n} Websites.
+@plural	{n} byte|{n} bytes	{n} Byte|{n} Bytes
+@plural	{n} cookie|{n} cookies	{n} Cookie|{n} Cookies
+@plural	{n} day|{n} days	{n} Tag|{n} Tage
+@plural	{n} entry found|{n} entries found	{n} Eintrag gefunden|{n} Einträge gefunden
+@plural	{n} entry of this backup has not been restored.|{n} entries of this backup have not been restored.	{n} Eintrag dieser Sicherung wurde nicht wiederhergestellt.|{n} Einträge dieser Sicherung wurden nicht wiederhergestellt.
+@plural	{n} entry was restored.|{n} entries were restored.	{n} Eintrag wurde wiederhergestellt.|{n} Einträge wurden wiederhergestellt.
+@plural	{n} entry|{n} entries	{n} Eintrag|{n} Einträge
+@plural	{n} file|{n} files	{n} Datei|{n} Dateien
+@plural	{n} folder|{n} folders	{n} Ordner|{n} Ordner
+@plural	{n} item|{n} items	{n} Element|{n} Elemente
+@plural	{n} old undo backup was deleted, as chosen in the settings.|{n} old undo backups were deleted, as chosen in the settings.	{n} alte Sicherung wurde gelöscht, wie in den Einstellungen gewählt.|{n} alte Sicherungen wurden gelöscht, wie in den Einstellungen gewählt.
+@plural	{n} program of this list can be started here.|{n} programs of this list can be started here.	{n} Programm dieser Liste lässt sich hier starten.|{n} Programme dieser Liste lassen sich hier starten.
+@plural	{n} site|{n} sites	{n} Website|{n} Websites
+
+# Texts the engine composes at run time: results, notes and errors. A row with {placeholders}
+# is a template; the values it captures are translated through the other @msg rows.
+@msg	skipped: in use	übersprungen: wird verwendet
+@msg	skipped: access denied	übersprungen: Zugriff verweigert
+@msg	skipped: changed since scan	übersprungen: seit dem Scan geändert
+@msg	skipped: unknown format	übersprungen: unbekanntes Format
+@msg	failed: {error}	fehlgeschlagen: {error}
+@msg	failed: check	fehlgeschlagen: Prüfung der Datenbank
+@msg	cleaned	bereinigt
+@msg	cleaned, not compacted	bereinigt, nicht komprimiert
+@msg	shredded	geschreddert
+@msg	refused: {reason}	abgelehnt: {reason}
+@msg	in use	wird verwendet
+@msg	link	symbolischer Link
+@msg	the file has more than one name (hard links)	die Datei hat mehr als einen Namen (feste Verknüpfungen)
+@msg	not on a local drive	nicht auf einem lokalen Laufwerk
+@msg	protected location	geschützter Speicherort
+@msg	cloud placeholder (the data is not on this disk)	Cloudplatzhalter (die Daten liegen nicht auf diesem Datenträger)
+@msg	the drive is read-only	das Laufwerk ist schreibgeschützt
+@msg	the warning for this file was not confirmed	die Warnung zu dieser Datei wurde nicht bestätigt
+@msg	access denied	Zugriff verweigert
+@msg	Windows error {code}	Windows-Fehler {code}
+@msg	not a file	keine Datei
+@msg	the folder still holds items that were not shredded	der Ordner enthält noch Elemente, die nicht geschreddert wurden
+@msg	the backup entry is damaged	der Sicherungseintrag ist beschädigt
+@msg	the stored shortcut is missing	die gespeicherte Verknüpfung fehlt
+@msg	a shortcut of that name exists already	eine Verknüpfung mit diesem Namen ist bereits vorhanden
+@msg	not moved	nicht verschoben
+@msg	restored as {name}	wiederhergestellt als {name}
+@msg	Type a site name, for example example.com.	Geben Sie den Namen einer Website ein, zum Beispiel example.com.
+@msg	Use only letters, digits, hyphens and dots, without http:// and without a path.	Verwenden Sie nur Buchstaben, Ziffern, Bindestriche und Punkte, ohne http:// und ohne Pfad.
+@msg	A site name needs at least one dot, for example example.com.	Der Name einer Website braucht mindestens einen Punkt, zum Beispiel example.com.
+@msg	The site name has a dot in the wrong place.	Im Namen der Website steht ein Punkt an der falschen Stelle.
+@msg	The uninstaller no longer exists	Das Deinstallationsprogramm ist nicht mehr vorhanden
+@msg	Not available: the uninstall command of this entry does not name a program file on a local drive, so CleanCraft cannot tell which program it would start and does not start it	Nicht verfügbar: Der Deinstallationsbefehl dieses Eintrags nennt keine Programmdatei auf einem lokalen Laufwerk; CleanCraft kann daher nicht feststellen, welches Programm gestartet würde, und startet es nicht
+@msg	The uninstaller could not be started (Windows error {code})	Das Deinstallationsprogramm konnte nicht gestartet werden (Windows-Fehler {code})
+@msg	Not started: the uninstall command of this entry runs through {host}, and CleanCraft does not start script hosts or program loaders. To remove this program, use Windows Settings > Apps > Installed apps.	Nicht gestartet: Der Deinstallationsbefehl dieses Eintrags läuft über {host}, und CleanCraft startet keine Skripthosts oder Programmlader. Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+@msg	Not started: the uninstall command of this entry carries an encoded command, and CleanCraft does not start such commands. To remove this program, use Windows Settings > Apps > Installed apps.	Nicht gestartet: Der Deinstallationsbefehl dieses Eintrags enthält einen kodierten Befehl, und CleanCraft startet solche Befehle nicht. Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+@msg	Not started: Windows reports that this uninstaller needs administrator rights, and CleanCraft does not start programs with administrator rights. To remove this program, use Windows Settings > Apps > Installed apps.	Nicht gestartet: Windows meldet, dass dieses Deinstallationsprogramm Administratorrechte benötigt, und CleanCraft startet keine Programme mit Administratorrechten. Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+@msg	Not started: CleanCraft is running with administrator rights and then starts no uninstaller except Windows Installer. To remove this program, use Windows Settings > Apps > Installed apps.	Nicht gestartet: CleanCraft wird mit Administratorrechten ausgeführt und startet dann außer Windows Installer kein Deinstallationsprogramm. Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+@msg	The author of this program has disabled its removal.	Der Hersteller dieses Programms hat das Entfernen deaktiviert.
+@msg	This entry names no uninstaller.	Dieser Eintrag nennt kein Deinstallationsprogramm.
+@msg	Skipped: Microsoft Teams is running. Quit Teams and scan again.	Übersprungen: Microsoft Teams wird ausgeführt. Beenden Sie Teams und scannen Sie erneut.
+@msg	The internet cache could not be read (Windows error {code}).	Der Internetcache konnte nicht gelesen werden (Windows-Fehler {code}).
+@msg	The service {name} could not be started again (Windows error {code}).	Der Dienst {name} konnte nicht wieder gestartet werden (Windows-Fehler {code}).
+@msg	Not cleaned: the state of the service {name} could not be read (Windows error {code}).	Nicht bereinigt: Der Zustand des Dienstes {name} konnte nicht gelesen werden (Windows-Fehler {code}).
+@msg	Not cleaned: the service {name} could not be stopped (other running services depend on it).	Nicht bereinigt: Der Dienst {name} konnte nicht beendet werden (andere laufende Dienste hängen von ihm ab).
+@msg	Not cleaned: the service {name} could not be stopped (it did not stop within {seconds} seconds).	Nicht bereinigt: Der Dienst {name} konnte nicht beendet werden (er wurde nicht innerhalb von {seconds} Sekunden beendet).
+@msg	Not cleaned: the service {name} could not be stopped (Windows error {code}).	Nicht bereinigt: Der Dienst {name} konnte nicht beendet werden (Windows-Fehler {code}).
+@msg	Points to {target}, which does not exist	Verweist auf {target}; das Ziel ist nicht vorhanden
+@msg	The uninstaller of "{name}" ({path}) does not exist	Das Deinstallationsprogramm von "{name}" ({path}) ist nicht vorhanden
+@msg	The program will disappear from the list of installed programs.	Das Programm verschwindet aus der Liste der installierten Programme.
+@msg	Linked to the program identifier {id}, which is not registered	Verknüpft mit der Programmkennung {id}, die nicht registriert ist
+@msg	No .reg file was written: the key name contains a quotation mark.	Es wurde keine .reg-Datei geschrieben: Der Schlüsselname enthält ein Anführungszeichen.
+@msg	No .reg file was written: reg.exe ended with code {code}.	Es wurde keine .reg-Datei geschrieben: reg.exe wurde mit dem Code {code} beendet.
+@msg	No .reg file was written: reg.exe could not be started (Windows error {code}).	Es wurde keine .reg-Datei geschrieben: reg.exe konnte nicht gestartet werden (Windows-Fehler {code}).
+@msg	No .reg file was written: reg.exe did not finish in time.	Es wurde keine .reg-Datei geschrieben: reg.exe wurde nicht rechtzeitig fertig.
+@msg	No .reg file was written: Windows error {code}.	Es wurde keine .reg-Datei geschrieben: Windows-Fehler {code}.
+@msg	No registry entry was selected.	Es wurde kein Registrierungseintrag ausgewählt.
+@msg	The backup could not be read back, so nothing was removed.	Die Sicherung konnte nicht zurückgelesen werden; deshalb wurde nichts entfernt.
+@msg	No restore point was created: administrator rights are needed.	Es wurde kein Wiederherstellungspunkt erstellt: Dafür sind Administratorrechte nötig.
+@msg	No restore point was created: System Restore is not available on this edition of Windows.	Es wurde kein Wiederherstellungspunkt erstellt: Die Systemwiederherstellung ist in dieser Windows-Edition nicht verfügbar.
+@msg	No restore point was created: access was denied.	Es wurde kein Wiederherstellungspunkt erstellt: Der Zugriff wurde verweigert.
+@msg	No restore point was created: System Restore is turned off.	Es wurde kein Wiederherstellungspunkt erstellt: Die Systemwiederherstellung ist ausgeschaltet.
+@msg	No restore point was created: Windows error {code}.	Es wurde kein Wiederherstellungspunkt erstellt: Windows-Fehler {code}.
+@msg	no backup folder could be created	es konnte kein Sicherungsordner angelegt werden
+@msg	This backup has no backup.json file.	Diese Sicherung enthält keine Datei backup.json.
+@msg	This backup has no manifest.json file.	Diese Sicherung enthält keine Datei manifest.json.
+@msg	This backup was written by another version of CleanCraft.	Diese Sicherung wurde von einer anderen Version von CleanCraft geschrieben.
+@msg	No shortcut was selected.	Es wurde keine Verknüpfung ausgewählt.
+@msg	This folder is not a backup set of CleanCraft.	Dieser Ordner ist keine Sicherung von CleanCraft.
+@msg	The settings file was written by another version of CleanCraft and is left unchanged.	Die Einstellungsdatei wurde von einer anderen Version von CleanCraft geschrieben und bleibt unverändert.
+@msg	The statistics file was written by another version of CleanCraft and is left unchanged.	Die Statistikdatei wurde von einer anderen Version von CleanCraft geschrieben und bleibt unverändert.
+@msg	Demo mode does not open folders.	Im Demomodus werden keine Ordner geöffnet.
+@msg	The folder does not exist.	Der Ordner ist nicht vorhanden.
+@msg	{context}: Windows error {code}	{context}: Windows-Fehler {code}
+@msg	writing {path}: Windows error {code}	Schreiben von {path}: Windows-Fehler {code}
+@msg	writing {path}	Schreiben von {path}
+@msg	deleting CleanCraft data	Löschen der CleanCraft-Daten
+@msg	creating a backup id	Erzeugen einer Sicherungskennung
+@msg	creating the undo folder	Anlegen des Ordners für Sicherungen
+@msg	creating the backup folder	Anlegen des Sicherungsordners
+@msg	deleting the backup	Löschen der Sicherung
+@msg	finding the local application data folder	Ermitteln des Ordners für lokale Anwendungsdaten
+@msg	finding the program data folder	Ermitteln des Ordners für Programmdaten
+@msg	finding the roaming application data folder	Ermitteln des Ordners für Roaming-Anwendungsdaten
+@msg	finding the Windows folder	Ermitteln des Windows-Ordners
+@msg	opening the folder	Öffnen des Ordners
+	{size} freed	{size} freigegeben

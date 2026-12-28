@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<!--
+  Installer description for CleanCraft (WiX Toolset 3, built with "cargo wix").
+
+  Built locally with WiX 3.14 (candle and light); the release
+  workflow builds the same file on GitHub. Before the first public release:
+  - Manufacturer (twice below) is the publisher's name. The store entry's
+    windows_msi_publisher and msi_publisher have to say the same.
+  - never change UpgradeCode afterwards: Windows uses it to recognise an
+    installed copy when a newer version is installed over it.
+-->
+<?if $(sys.BUILDARCH) = x64 or $(sys.BUILDARCH) = arm64 ?>
+    <?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
+<?else ?>
+    <?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
+<?endif ?>
+
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
+    <Product
+        Id='*'
+        Name='CleanCraft'
+        UpgradeCode='61691F36-4A2C-4FC0-B478-0C3DC184D505'
+        Manufacturer='simplest-circuits'
+        Language='1033'
+        Codepage='1252'
+        Version='$(var.Version)'>
+
+        <Package Id='*'
+            Keywords='Installer'
+            Description='Local PC clean-up tool without telemetry'
+            Manufacturer='simplest-circuits'
+            InstallerVersion='450'
+            Languages='1033'
+            Compressed='yes'
+            InstallScope='perMachine'
+            SummaryCodepage='1252'/>
+
+        <MajorUpgrade
+            Schedule='afterInstallInitialize'
+            DowngradeErrorMessage='A newer version of [ProductName] is already installed. Setup will now exit.'/>
+
+        <Media Id='1' Cabinet='media1.cab' EmbedCab='yes'/>
+
+        <Directory Id='TARGETDIR' Name='SourceDir'>
+            <Directory Id='$(var.PlatformProgramFilesFolder)' Name='PFiles'>
+                <Directory Id='APPLICATIONFOLDER' Name='CleanCraft'>
+                    <Component Id='Program' Guid='*'>
+                        <File
+                            Id='ProgramFile'
+                            Name='cleancraft.exe'
+                            DiskId='1'
+                            Source='$(var.CargoTargetBinDir)\cleancraft.exe'
+                            KeyPath='yes'/>
+                    </Component>
+                    <Component Id='AppPath' Guid='*'>
+                        <RegistryValue
+                            Root='HKLM'
+                            Key='SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\cleancraft.exe'
+                            Type='string'
+                            Value='[APPLICATIONFOLDER]cleancraft.exe'
+                            KeyPath='yes'/>
+                    </Component>
+                    <Component Id='LicenceMit' Guid='*'>
+                        <File Id='LicenceMitFile' Name='LICENSE-MIT' DiskId='1' Source='LICENSE-MIT' KeyPath='yes'/>
+                    </Component>
+                    <Component Id='LicenceApache' Guid='*'>
+                        <File Id='LicenceApacheFile' Name='LICENSE-APACHE' DiskId='1' Source='LICENSE-APACHE' KeyPath='yes'/>
+                    </Component>
+                    <Component Id='ThirdParty' Guid='*'>
+                        <File Id='ThirdPartyFile' Name='THIRD-PARTY.md' DiskId='1' Source='THIRD-PARTY.md' KeyPath='yes'/>
+                    </Component>
+                    <Component Id='Attribution' Guid='*'>
+                        <File Id='AttributionFile' Name='ATTRIBUTION.md' DiskId='1' Source='ATTRIBUTION.md' KeyPath='yes'/>
+                    </Component>
+                    <Component Id='FontLicence' Guid='*'>
+                        <File Id='FontLicenceFile' Name='OFL-Inter.txt' DiskId='1' Source='assets\fonts\inter\OFL.txt' KeyPath='yes'/>
+                    </Component>
+                    <Component Id='SymbolLicence' Guid='*'>
+                        <File Id='SymbolLicenceFile' Name='LICENSE-Lucide.txt' DiskId='1' Source='assets\icons\lucide\LICENSE' KeyPath='yes'/>
+                    </Component>
+                </Directory>
+            </Directory>
+            <!-- The Start menu of all users. The entry is a file made by
+                 wix/make-shortcut.ps1, because it has to carry the "Run as
+                 administrator" flag, which the Shortcut table cannot set. -->
+            <Directory Id='CommonAppDataFolder'>
+                <Directory Id='AllUsersMicrosoft' Name='Microsoft'>
+                    <Directory Id='AllUsersWindows' Name='Windows'>
+                        <Directory Id='AllUsersStartMenu' Name='Start Menu'>
+                            <Directory Id='AllUsersPrograms' Name='Programs'>
+                                <Component Id='StartMenuEntry' Guid='*'>
+                                    <File Id='StartMenuEntryFile' Name='CleanCraft.lnk' DiskId='1' Source='target\shortcut\CleanCraft.lnk' KeyPath='yes'/>
+                                </Component>
+                            </Directory>
+                        </Directory>
+                    </Directory>
+                </Directory>
+            </Directory>
+        </Directory>
+
+        <Feature Id='Main' Title='CleanCraft' Level='1' Absent='disallow'>
+            <ComponentRef Id='Program'/>
+            <ComponentRef Id='StartMenuEntry'/>
+            <ComponentRef Id='AppPath'/>
+            <ComponentRef Id='LicenceMit'/>
+            <ComponentRef Id='LicenceApache'/>
+            <ComponentRef Id='ThirdParty'/>
+            <ComponentRef Id='Attribution'/>
+            <ComponentRef Id='FontLicence'/>
+            <ComponentRef Id='SymbolLicence'/>
+        </Feature>
+
+        <!-- Welcome page with the licence, progress and a closing page. -->
+        <UI>
+            <UIRef Id='WixUI_Minimal'/>
+        </UI>
+        <WixVariable Id='WixUILicenseRtf' Value='wix\License.rtf'/>
+
+        <!-- The icon in Windows' list of installed apps comes out of the program file itself. -->
+        <Icon Id='CleanCraftIcon.exe' SourceFile='$(var.CargoTargetBinDir)\cleancraft.exe'/>
+        <Property Id='ARPPRODUCTICON' Value='CleanCraftIcon.exe'/>
+        <SetProperty Id='ARPINSTALLLOCATION' Value='[APPLICATIONFOLDER]' After='CostFinalize'/>
+    </Product>
+</Wix>

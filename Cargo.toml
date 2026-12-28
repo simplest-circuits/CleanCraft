@@ -1,0 +1,79 @@
+[package]
+name = "cleancraft"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/simplest-circuits/CleanCraft"
+description = "Open-source PC cleaner for Windows 10 and 11"
+publish = false
+
+[lib]
+name = "cleancraft"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cleancraft"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["std", "now"] }
+# ArtCraft's translation library (lookup, plurals, numbers, sizes, system language).
+# One revision for both craft-libs crates; see docs/ui-notes.md, "Translations".
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc" }
+# ArtCraft's theme model: the suite's built-in themes and their tokens (colours, shape, spacing,
+# type), the suite's theme choice kept in a local file, and the title-bar policy with the Windows
+# side of an app-drawn title bar. Pure data and local files; see docs/ui-notes.md, "Look".
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc" }
+craft-theme-store = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc" }
+craft-window = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc", features = ["ui"] }
+# The window: egui on the wgpu renderer. No "links" feature: the program opens no URL.
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu"] }
+# The Windows file and folder pickers (shredder, "Add a browser folder").
+rfd = { version = "0.17", default-features = false }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[dependencies.windows]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authentication_Identity",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_ApplicationInstallationAndServicing",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_RestartManager",
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+# Embeds the app's own translation catalogue (i18n/<locale>/cleancraft.tsv).
+craft-i18n-build = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc" }
+# Program icon and version information of the exe.
+winresource = "0.1"
+
+[dev-dependencies]
+# Off-screen page renders (examples/render_pages.rs) and the icon generator
+# (examples/make_icon.rs). Not part of the shipped program.
+egui_kittest = { version = "0.37", features = ["eframe", "snapshot", "wgpu"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+
+[profile.release]
+opt-level = 2
+panic = "abort"
