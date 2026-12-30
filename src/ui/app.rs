@@ -20,6 +20,7 @@ use super::pages::{
 use super::shared::{Notice, Shared};
 use super::theme::{self, Theming, palette};
 use super::titlebar::{self, Chrome, WindowFrame};
+use super::updater::{self, Updater};
 use super::widgets::{self, Tone};
 use super::worker::Job;
 use crate::engine::demo::DEMO_ALIAS;
@@ -180,6 +181,8 @@ pub struct App {
     pub settings: SettingsPage,
     /// About and help.
     pub about: AboutPage,
+    /// The button "Update" in the bar at the top (section 19).
+    pub updater: Updater,
     /// The look: the suite's theme, CleanCraft's theme setting, Windows.
     pub theming: Theming,
     /// The window's frame and the bar at its top.
@@ -237,6 +240,7 @@ impl App {
         let mut theming = Theming::new(ctx, !shared.system.is_demo());
         theming.update(ctx, shared.settings.settings.theme);
         i18n::set_language(shared.settings.settings.language);
+        updater::clean_up(&shared);
         let shredder = ShredderPage::new(&shared);
         App {
             page: Page::Quick,
@@ -252,6 +256,7 @@ impl App {
             statistics: StatisticsPage::default(),
             settings: SettingsPage::default(),
             about: AboutPage::default(),
+            updater: Updater::default(),
             theming,
             chrome: Chrome::new(ctx, frame),
             title_bar_setting: shared.settings.settings.system_title_bar,
@@ -292,6 +297,7 @@ impl App {
             || self.programs.busy()
             || self.shredder.busy()
             || self.undo.busy()
+            || self.updater.busy()
     }
 
     /// True while something is still being read for display that
@@ -315,6 +321,7 @@ impl App {
         self.worktrees.cancel();
         self.shredder.cancel();
         self.undo.cancel();
+        self.updater.cancel();
     }
 
     /// A-03, A-04: once per session, after the window is shown, start the
@@ -361,6 +368,10 @@ impl App {
         self.programs.collect(shared);
         self.shredder.collect(shared);
         self.undo.collect(shared);
+        if self.updater.collect(shared) {
+            // Windows Installer waits for the program file.
+            self.closing = true;
+        }
     }
 
     fn poll_automatic(&mut self) {
@@ -553,6 +564,8 @@ impl App {
     /// title bar and ends with the window buttons.
     fn bar(&mut self, ui: &mut Ui) {
         let icon = self.icon.clone();
+        let update = self.updater.button(&self.shared);
+        let mut pressed = false;
         let shared = &self.shared;
         self.chrome.show(ui, |ui| {
             let p = palette(ui);
@@ -571,6 +584,12 @@ impl App {
             ));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 ui.add_space(10.0);
+                let button = widgets::bar_button(ui, update.enabled, update.icon, &update.text)
+                    .on_hover_text(update.hint.as_str())
+                    .on_disabled_hover_text(update.hint.as_str());
+                holes.push(button.rect);
+                pressed = button.clicked();
+                ui.add_space(4.0);
                 if shared.system.is_demo() {
                     widgets::badge(ui, Tone::Info, &tr("Demo data"));
                 }
@@ -602,6 +621,10 @@ impl App {
             });
             holes
         });
+        if pressed {
+            let ctx = ui.ctx().clone();
+            self.updater.press(&ctx, &mut self.shared);
+        }
     }
 
     fn banners(&mut self, ui: &mut Ui) {

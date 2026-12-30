@@ -21,6 +21,7 @@ pub mod target;
 #[cfg(test)]
 pub(crate) mod testutil;
 pub mod undo;
+pub mod update;
 pub mod win;
 pub mod worktrees;
 

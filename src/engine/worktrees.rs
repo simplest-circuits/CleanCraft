@@ -12,7 +12,8 @@
 //! the tools' own session logs are never touched.
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::fs::File;
+use std::path::{Component, Path, PathBuf};
 
 use chrono::{DateTime, Utc};
 use gix::bstr::ByteSlice;
@@ -41,6 +42,8 @@ const DEPTH_INSIDE_REPOSITORY: usize = 2;
 const CONTAINER_DEPTH: usize = 3;
 /// How many ignored files and folders are named for one worktree.
 const IGNORED_LIMIT: usize = 200;
+/// How far a chain of repositories that borrow objects is followed (W-13).
+const MAX_ALTERNATES: usize = 5;
 /// The end of the name a worktree gets right before it is deleted (W-10).
 const REMOVING_SUFFIX: &str = ".cleancraft-removing";
 
@@ -157,6 +160,8 @@ pub enum Blocker {
     NotLocal,
     /// No repository knows the folder.
     NotRegistered,
+    /// Its repository names files on a server or its files' place itself.
+    OutsidePaths,
     /// Something could not be read.
     Unreadable(String),
 }
@@ -502,7 +507,95 @@ fn read_path_file(file: &Path, prefix: &str, base: &Path) -> Option<PathBuf> {
     if text.is_empty() || text.contains('\n') {
         return None;
     }
-    real_path(&base.join(text))
+    real_path(&local_path(base, text)?)
+}
+
+/// W-13: `text` from a repository as a path below `base`, if it lies on a
+/// fixed drive of this PC and no link is on the way. Decided from the text
+/// and from the outside in, so that a repository cannot make Windows
+/// contact a server and sign in there.
+fn local_path(base: &Path, text: &str) -> Option<PathBuf> {
+    let joined = base.join(text.replace('/', "\\"));
+    let joined_text = joined.to_str()?;
+    if !is_drive_path(joined_text) || joined_text.contains('\0') {
+        return None;
+    }
+    if win::fs::drive_type(joined_text.get(..3)?) != win::fs::DRIVE_FIXED {
+        return None;
+    }
+    let mut path = PathBuf::new();
+    for part in joined.components() {
+        match part {
+            Component::ParentDir => {
+                path.pop();
+            }
+            Component::CurDir => {}
+            Component::Prefix(_) | Component::RootDir => path.push(part),
+            Component::Normal(_) => {
+                path.push(part);
+                let link = win::fs::file_info(&path)
+                    .is_ok_and(|info| info.attributes & ATTR_REPARSE_POINT != 0);
+                if link {
+                    return None;
+                }
+            }
+        }
+    }
+    Some(path)
+}
+
+/// W-13: true if everything a repository names outside itself is on this
+/// PC. Asked before the repository is opened.
+fn names_only_local_paths(registered: &Registration) -> bool {
+    let configs = [
+        registered.common_dir.join("config"),
+        registered.git_dir.join("config.worktree"),
+    ];
+    for file in configs {
+        if win::fs::file_info(&file).is_err() {
+            continue;
+        }
+        let Ok(config) =
+            gix::config::File::from_path_no_includes(file.clone(), gix::config::Source::Local)
+        else {
+            return false;
+        };
+        // Another place for the files makes the comparison meaningless.
+        if config.string("core.worktree").is_some() {
+            return false;
+        }
+        for key in ["core.excludesFile", "core.attributesFile"] {
+            let foreign = config.strings(key).into_iter().flatten().any(|value| {
+                let value = value.to_string();
+                !value.starts_with('~') && local_path(&registered.common_dir, &value).is_none()
+            });
+            if foreign {
+                return false;
+            }
+        }
+    }
+    has_only_local_alternates(&registered.common_dir.join("objects"), 0)
+}
+
+/// The object folders a repository borrows from (`info/alternates`), and
+/// those they borrow from in turn.
+fn has_only_local_alternates(objects: &Path, depth: usize) -> bool {
+    let file = objects.join("info").join("alternates");
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(e) => return e.kind() == std::io::ErrorKind::NotFound,
+    };
+    depth < MAX_ALTERNATES
+        && text
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty() && !line.starts_with('#'))
+            .all(|line| {
+                // A quoted line is a path with special characters.
+                !line.starts_with('"')
+                    && local_path(objects, line)
+                        .is_some_and(|other| has_only_local_alternates(&other, depth + 1))
+            })
 }
 
 /// W-03: the repository that knows `worktree`. Both sides must name each
@@ -585,7 +678,11 @@ fn open(env: &WorktreeEnv, worktree: &Path) -> gix::Result<gix::Repository> {
         permissions.config.git = true;
         permissions.attributes.git = true;
     }
-    let mut options = gix::open::Options::default().permissions(permissions);
+    // Like Git itself: nothing is read from a repository that belongs to
+    // another account.
+    let mut options = gix::open::Options::default()
+        .permissions(permissions)
+        .bail_if_untrusted(true);
     if let Some(path) = installation {
         options = options.git_installation_config_path(path);
     }
@@ -810,6 +907,10 @@ fn examine(env: &WorktreeEnv, tool: Tool, path: &Path, stop: &dyn Fn() -> bool) 
     if worktree.blocker.is_some() {
         return worktree;
     }
+    if !names_only_local_paths(&registered) {
+        worktree.blocker = Some(Blocker::OutsidePaths);
+        return worktree;
+    }
     match git_facts(env, path, stop) {
         Ok(facts) => {
             worktree.branch = facts.branch;
@@ -891,12 +992,57 @@ fn removal_name(path: &Path) -> Option<PathBuf> {
         .find(|candidate| candidate.symlink_metadata().is_err())
 }
 
+/// Holds every folder above `path` open until the value is dropped. Windows
+/// lets nobody rename, delete or replace them meanwhile, so `path` keeps
+/// its meaning between a check and the deletion: without this, another
+/// program could put a link in the way and have CleanCraft, which often
+/// runs with administrator rights, delete something else.
+fn hold_parents(path: &Path) -> Result<Vec<File>, ItemOutcome> {
+    use std::os::windows::fs::{MetadataExt, OpenOptionsExt};
+    const FILE_LIST_DIRECTORY: u32 = 0x1;
+    const SHARE_READ_WRITE: u32 = 0x1 | 0x2;
+    const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+    const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+    let mut parents: Vec<&Path> = path.ancestors().skip(1).collect();
+    // The root of the drive cannot be replaced.
+    parents.pop();
+    let mut held = Vec::new();
+    // From the outside in: what is held already cannot change any more.
+    for parent in parents.into_iter().rev() {
+        let folder = std::fs::OpenOptions::new()
+            .access_mode(FILE_LIST_DIRECTORY)
+            .share_mode(SHARE_READ_WRITE)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(format!(r"\\?\{}", parent.to_string_lossy()))
+            .map_err(|e| {
+                ItemOutcome::from_delete_error(e.raw_os_error().map_or(0, i32::cast_unsigned))
+            })?;
+        let plain = folder.metadata().is_ok_and(|meta| {
+            meta.file_attributes() & (ATTR_DIRECTORY | ATTR_REPARSE_POINT) == ATTR_DIRECTORY
+        });
+        if !plain {
+            return Err(ItemOutcome::SkippedChanged);
+        }
+        held.push(folder);
+    }
+    Ok(held)
+}
+
 /// W-10: takes the worktree out of the tool's sight, then out of the
-/// repository's list, then off the disk.
+/// repository's list, then off the disk. The folders above `path` are held
+/// by the caller.
 fn remove_registered(path: &Path) -> ItemOutcome {
     let Some(registered) = registration(path) else {
         return ItemOutcome::SkippedChanged;
     };
+    let held = match hold_parents(&registered.git_dir) {
+        Ok(held) => held,
+        Err(outcome) => return outcome,
+    };
+    // Now that nothing on the way can change: is it still the same entry?
+    if registration(path).as_ref() != Some(&registered) || !is_plain_dir(&registered.git_dir) {
+        return ItemOutcome::SkippedChanged;
+    }
     // The repository must not lie inside the worktree.
     if is_inside(&normalized(&registered.common_dir), &normalized(path)) {
         return ItemOutcome::SkippedChanged;
@@ -920,6 +1066,7 @@ fn remove_registered(path: &Path) -> ItemOutcome {
     }
     // Git removes the list's folder with the last entry; this only works
     // when it is empty.
+    drop(held);
     if let Some(list) = registered.git_dir.parent() {
         let _ = win::fs::remove_dir(list);
     }
@@ -930,6 +1077,10 @@ fn remove_registered(path: &Path) -> ItemOutcome {
 }
 
 fn remove_one(env: &WorktreeEnv, item: &Worktree) -> (u64, ItemOutcome) {
+    let _held = match hold_parents(&item.path) {
+        Ok(held) => held,
+        Err(outcome) => return (item.size, outcome),
+    };
     // The folder must still be where the scan saw it, without a link on
     // the way, and in a folder that belongs to one of the tools.
     let in_place = is_plain_dir(&item.path)
@@ -1464,6 +1615,74 @@ mod tests {
         assert!(path.join("src").join("main.txt").exists() && f.listed("old-session"));
         drop(open);
         assert_eq!(f.remove(&[found]).removed, 1);
+    }
+
+    #[test]
+    fn w13_a_repository_that_names_a_server_is_not_opened() {
+        let f = Fixture::new();
+        let path = f.add("old-session");
+        f.age(&path, 30);
+        assert_eq!(f.only().blocker, None);
+        let common = f.repo.join(".git");
+        let config = std::fs::read_to_string(common.join("config")).expect("config");
+        for line in [
+            "excludesFile = //server.invalid/share/ignore",
+            r"attributesFile = \\\\server.invalid\\share\\attributes",
+            "worktree = C:/somewhere/else",
+        ] {
+            write_file(
+                &common.join("config"),
+                format!("{config}[core]\n\t{line}\n").as_bytes(),
+            );
+            assert_eq!(f.only().blocker, Some(Blocker::OutsidePaths), "{line}");
+        }
+        write_file(&common.join("config"), config.as_bytes());
+        let alternates = common.join("objects").join("info").join("alternates");
+        write_file(&alternates, b"//server.invalid/share/objects\n");
+        assert_eq!(f.only().blocker, Some(Blocker::OutsidePaths));
+        std::fs::remove_file(&alternates).expect("remove");
+        assert_eq!(f.only().blocker, None);
+        write_file(
+            &path.join(".git"),
+            b"gitdir: //server.invalid/share/.git/worktrees/x\n",
+        );
+        assert_eq!(f.only().blocker, Some(Blocker::NotRegistered));
+    }
+
+    #[test]
+    fn w13_only_paths_on_this_pc_count_as_local() {
+        let f = Fixture::new();
+        let base = f.tmp.path();
+        assert_eq!(local_path(base, "projects/x/../shop"), Some(f.repo.clone()));
+        let link = base.join("link");
+        make_junction(&link, &f.repo);
+        for text in [
+            "link/.git",
+            "//server.invalid/share",
+            r"\\server.invalid\share",
+            r"\\?\UNC\server.invalid\share",
+            r"\\.\pipe\x",
+        ] {
+            assert_eq!(local_path(base, text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn w13_the_folders_above_cannot_be_swapped_during_a_removal() {
+        let f = Fixture::new();
+        let path = f.add("old-session");
+        let parent = path.parent().expect("parent").to_path_buf();
+        let other = parent.with_file_name("elsewhere");
+        let held = hold_parents(&path).expect("held");
+        assert!(std::fs::rename(&parent, &other).is_err());
+        // The worktree itself can still be moved away.
+        let aside = path.with_file_name("aside");
+        std::fs::rename(&path, &aside).expect("rename");
+        std::fs::rename(&aside, &path).expect("rename back");
+        drop(held);
+        std::fs::rename(&parent, &other).expect("rename");
+        make_junction(&parent, &other);
+        assert_eq!(hold_parents(&path).err(), Some(ItemOutcome::SkippedChanged));
     }
 
     #[test]

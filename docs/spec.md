@@ -19,7 +19,7 @@ Catalogue identity: publisher `simplest-circuits`, bundle id `io.github.simplest
 
 ### 1.1 Principles
 
-- **G-01** The program contains no network code: no telemetry, no account, no update check, no download. No dependency that opens sockets may be linked. (own choice OC-01: fixed product decision.)
+- **G-01** The program contains no network code: no telemetry, no account, no update check, no download. No dependency that opens sockets may be linked. (own choice OC-01: fixed product decision.) **Changed for 0.4.0 by the project owner: the update on request of section 19 is the one exception.**
 - **G-02** A scan only reads. It produces a list of items with sizes. Removal is a separate step that the user starts. The one exception is the optional automatic clean-up (section 11), which the user turns on in advance. (own choice OC-02: fixed product decision.)
 - **G-03** Elevation is detected once at start: `OpenProcessToken`, then `GetTokenInformation` with class `TokenElevation`; `TOKEN_ELEVATION.TokenIsElevated` non-zero means elevated [MS-ELEVATION]. The program is built `asInvoker` and never elevates on its own. A button "Restart as administrator" starts the same executable with `ShellExecuteExW` and verb `runas` [MS-SHELLEXECUTEEX], then exits.
 - **G-04** The header of the main window always shows the account whose data is being cleaned and whether the program is elevated. Reason: when a standard user elevates with another account's credentials, per-user folders and `HKEY_CURRENT_USER` belong to that other account. (own choice OC-03: avoids cleaning the wrong profile unnoticed.)
@@ -439,7 +439,7 @@ Built-in list (own choice OC-44: only browsers whose vendor documents the folder
 
 ## 13. Out of scope
 
-- Any network function: updates, telemetry, online lookups, cloud features.
+- Any network function except the update on request (section 19): telemetry, online lookups, cloud features, a check for updates that the user did not ask for.
 - Background operation: services, scheduled tasks, monitoring, autostart.
 - Windows component store, previous Windows installations, event logs, restore points, driver packages (D-30..D-32).
 - Recent-documents lists, jump lists, clipboard and other activity traces.
@@ -609,7 +609,7 @@ The sections above are unchanged. For version 0.2.0 the spec owner decided the f
 
 Not amendments, but decisions inside what the rules allow: the reason text of a registry entry with an unquoted command line names the shortest reading that ends like a file name, or the whole command line (X-02 itself is unchanged: such an entry is reported only if no reading exists); the information box of the shredder page holds the three-sentence summary that section 8 asks for, and Help holds 8.4 in full.
 
-## 18. Worktrees of AI coding tools (added after 0.3.0)
+## 18. Worktrees of AI coding tools (0.4.0)
 
 Requested by the project owner: remove the Git worktrees that old sessions of AI coding tools left behind, and free their space. A worktree is a second checkout of a repository in its own folder, often with its own packages and build output. Git's terms are those of [GIT-WORKTREE] and [GIT-LAYOUT].
 
@@ -628,8 +628,24 @@ This section is an exception to the rule that CleanCraft never offers a folder i
 - **W-10** Removal. The folder is first renamed next to its old place; Windows refuses that while a program works in it, and then nothing has changed. Then the entry `<repository>/worktrees/<id>` is deleted, then the folder. Links in it are removed as links; what they point to stays. If the deletion stops half-way, the rest keeps the name ending in `.cleancraft-removing` and is offered again by the next scan.
 - **W-11** Branches, commits and the tools' own data (chats, settings, caches) are never touched. Cancel takes effect between two worktrees. Quick clean and the automatic clean-up never remove worktrees.
 - **W-12** No program is started: Git's data is read by a library, and filter drivers and file-system monitors named in the settings of a repository are not run. Files in formats that need such a driver count as unchanged only if their size and time say so.
+- **W-13** A repository's files can name other places. Such a path is judged by its text and from the outside in, before Windows is asked about it: it must lie on a fixed drive with no link on the way. A repository that names a server, sets `core.worktree`, or belongs to another account is not opened; its worktrees stay. During a removal every folder above the worktree and above its entry is held open, so that nobody can put a link in the way between the check and the deletion.
 
 Own choices:
 
 - OC-99 (W-04) 14 days without a change; 3, 7, 14, 30 or 90 can be chosen. Long enough for a session that is taken up again after a holiday week.
 - OC-100 (W-02) Six levels cover the usual places of projects (`Documents\GitHub\<name>`, `D:\dev\<group>\<name>`) without walking through whole drives.
+
+## 19. Update on request (0.4.0)
+
+Decided by the project owner: a button "Update" in the bar at the top, beside the window buttons, that gets the newest release from the program's own repository and installs it.
+
+- **UP-01** Only the press on "Update" opens a connection. There is no check at the start, in the background or by the automatic clean-up. The button is disabled while another task runs and in demo mode. Pressing it again during the download cancels.
+- **UP-02** The newest release is asked of GitHub's interface for programs, `GET /repositories/<number>/releases/latest` on `api.github.com` over HTTPS [GH-RELEASES]. The repository is named by its number, not by its name: a name that is given up can be taken by somebody else, who would then deliver the updates. The release counts if its tag is `v` and three numbers that are greater than the running version.
+- **UP-03** The file is `cleancraft-<version>-windows-x64.msi` for an installed copy and `.exe` for a portable one. It is requested by its number [GH-ASSETS]; addresses in the answer are not used. Its size and its SHA-256 sum must be those GitHub states for it (`digest`); without a sum there is no update. A file that does not match is deleted.
+- **UP-04** Installed copy (the program runs from `FOLDERID_ProgramFiles\CleanCraft`): `FOLDERID_System\msiexec.exe /i <file> /passive /norestart CLEANCRAFT_RESTART=1` [MS-MSIEXEC], then CleanCraft closes. Windows Installer asks for administrator rights itself if needed. While CleanCraft runs elevated, the file is stored in the program folder, which only administrators can write to, so that no other program can exchange it before it is started elevated; otherwise in the data folder. The property makes the package start the new version at the end.
+- **UP-05** Portable copy: the running program file is renamed, the new one takes its name, and a message asks to close and open CleanCraft. No program is started.
+- **UP-06** The next start deletes the stored installer or the replaced program file.
+- **UP-07** Sent are the address of the request, the word "CleanCraft" as user agent and an `Accept` header; no version, no identifier, no cookies, no sign-in. GitHub sees the internet address, as every server does.
+- **UP-08** Windows does the connection (`winhttp.dll`, loaded only then and only from the system directory): TLS 1.2 or newer, its check of the certificate, the proxy of the user, no redirect from HTTPS to HTTP [MS-WINHTTP].
+
+Own choice OC-101 (UP-03): the release files are not signed. The checksum comes from the same place as the file: it finds a damaged or exchanged download, but does not protect against somebody who can publish releases in the repository.

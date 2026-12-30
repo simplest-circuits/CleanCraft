@@ -22,9 +22,9 @@ former_bundles = []
 
 publisher = "simplest-circuits"
 bundle = "io.github.simplest-circuits.cleancraft"
-repo = "simplest-circuits/CleanCraft"
-website = "https://github.com/simplest-circuits/CleanCraft"
-site = "https://github.com/simplest-circuits/CleanCraft"
+repo = "simplestsoft/CleanCraft"
+website = "https://github.com/simplestsoft/CleanCraft"
+site = "https://github.com/simplestsoft/CleanCraft"
 # Both equal the Manufacturer in wix/main.wxs. The installer is not code-signed.
 windows_msi_publisher = "simplest-circuits"
 msi_publisher = "simplest-circuits"
@@ -32,12 +32,12 @@ msi_publisher = "simplest-circuits"
 # The 128 x 128 px icon, a broom and a dustpan, drawn by examples/make_icon.rs
 # (see ATTRIBUTION.md). The checksum belongs to that file. Larger and smaller
 # sizes are beside it, and assets/icon.png is the 512 px drawing.
-icon_url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/assets/app-icon/hicolor/128x128/apps/io.github.simplest-circuits.cleancraft.png"
+icon_url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/assets/app-icon/hicolor/128x128/apps/io.github.simplest-circuits.cleancraft.png"
 icon_sha256 = "245505ea16419b175906fc93ac9ddeb42570bca01a29260be48b33987a971876"
 
 [apps.details]
-headline = "Clean up your PC locally: no telemetry, no account, no network."
-about = "A PC clean-up program for Windows 10 and 11, written in Rust. It lists temporary files, error reports, caches, browser leftovers, registry entries that point to missing files and shortcuts without a target, and removes only what you tick. Registry entries and shortcuts are backed up first and can be restored from the undo centre. The program contains no network code, never raises its own rights and starts no script host. The installer's Start menu entry starts it as administrator, with Windows' consent prompt. Every rule in it comes from public documentation, cited in the repository."
+headline = "Clean up your PC locally: no telemetry, no account."
+about = "A PC clean-up program for Windows 10 and 11, written in Rust. It lists temporary files, error reports, caches, browser leftovers, registry entries that point to missing files and shortcuts without a target, and removes only what you tick. Registry entries and shortcuts are backed up first and can be restored from the undo centre. The program connects to the internet only when you press \"Update\", never raises its own rights and starts no script host. The installer's Start menu entry starts it as administrator, with Windows' consent prompt. Every rule in it comes from public documentation, cited in the repository."
 platforms = "Windows"
 
 [[apps.details.features]]
@@ -57,32 +57,32 @@ title = "Programs and data shredder"
 text = "Start a program's own uninstaller from one list, and overwrite confidential files before they are deleted, with a plain note on where overwriting does not help."
 
 [[apps.details.features]]
-title = "Offline by design"
-text = "No telemetry, no account, no update check: the program contains no code that opens a network connection."
+title = "Offline unless you ask"
+text = "No telemetry, no account. Only the button \"Update\" opens a connection: it gets the newest release from GitHub, checks it and installs it."
 
 # The pictures are JPEG files (1200 x 750 px, no metadata) rendered off-screen from the demo mode
 # (cargo run --example render_pages); they show invented data only.
 [[apps.details.shots]]
 key = "disk-clean-up"
 caption = "Disk clean-up"
-url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/store/shots/disk-clean-up.jpg"
+url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/store/shots/disk-clean-up.jpg"
 
 [[apps.details.shots]]
 key = "quick-clean"
 caption = "Quick clean"
-url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/store/shots/quick-clean.jpg"
+url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/store/shots/quick-clean.jpg"
 
 [[apps.details.shots]]
 key = "registry"
 caption = "Broken registry entries"
-url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/store/shots/registry.jpg"
+url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/store/shots/registry.jpg"
 
 [[apps.details.shots]]
 key = "shredder"
 caption = "Data shredder"
-url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/store/shots/shredder.jpg"
+url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/store/shots/shredder.jpg"
 
 [[apps.details.shots]]
 key = "undo-centre"
 caption = "Undo centre"
-url = "https://raw.githubusercontent.com/simplest-circuits/CleanCraft/v0.3.0/store/shots/undo-centre.jpg"
+url = "https://raw.githubusercontent.com/simplestsoft/CleanCraft/v0.4.0/store/shots/undo-centre.jpg"

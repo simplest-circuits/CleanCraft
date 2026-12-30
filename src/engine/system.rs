@@ -32,6 +32,7 @@ use super::settings::Settings;
 use super::shortcuts::{ShortcutEnv, ShortcutRoot};
 use super::shredder::{ShredEnv, ShredSystem};
 use super::target::{PathEnvironment, SystemPaths};
+use super::update::UpdateEnv;
 use super::win;
 use super::win::msi::MsiProduct;
 use super::win::sys::{KnownFolder, known_folder};
@@ -205,6 +206,21 @@ impl System {
     /// folder's path instead of the "Open folder" button.
     pub fn can_open_folders(&self) -> bool {
         !self.elevated
+    }
+
+    /// The update of this copy (section 19). `None` in demo mode, which
+    /// makes no connection.
+    pub fn update_env(&self) -> Option<UpdateEnv> {
+        if self.is_demo() {
+            return None;
+        }
+        Some(UpdateEnv::new(
+            win::sys::current_exe().ok()?,
+            self.program_folders.first().map(PathBuf::as_path),
+            self.data.root(),
+            &self.system_dir,
+            self.elevated,
+        ))
     }
 
     /// "Open folder" in the undo centre (U-02): shows `dir` in Windows'

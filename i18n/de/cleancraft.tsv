@@ -22,6 +22,9 @@
 	Branch:	Branch:
 	Branches, commits and the chats of the tools stay. A session that is opened again later no longer finds its folder.	Branches, Commits und die Chats der Werkzeuge bleiben erhalten. Eine Sitzung, die später wieder geöffnet wird, findet ihren Ordner nicht mehr vor.
 	Can be removed	Kann entfernt werden
+	CleanCraft connects to the internet only when you press “Update”: it then asks GitHub for its newest version and downloads it if there is one. GitHub sees the internet address of this connection, as with every website.	CleanCraft verbindet sich nur dann mit dem Internet, wenn Sie auf „Update“ klicken: Es fragt dann bei GitHub nach der neuesten Version und lädt sie herunter, falls es eine gibt. GitHub sieht dabei wie jede Website die Internetadresse dieses Anschlusses.
+	CleanCraft is up to date. This is version {version}.	CleanCraft ist auf dem neuesten Stand. Dies ist Version {version}.
+	CleanCraft was not changed. All versions are at {address}.	CleanCraft wurde nicht verändert. Alle Versionen finden Sie unter {address}.
 	Could not be checked	Konnte nicht geprüft werden
 	(Default)	(Standard)
 	35 passes, Gutmann 1996 pattern table	35 Durchgänge, Mustertabelle nach Gutmann 1996
@@ -136,6 +139,7 @@
 	Delete undo backups older than	Sicherungen löschen, die älter sind als
 	Deletion is permanent. Files are not moved to the recycle bin, because the purpose is to free space.	Das Löschen ist endgültig. Dateien werden nicht in den Papierkorb verschoben, denn es soll Speicherplatz frei werden.
 	Demo data	Demodaten
+	Demo mode makes no connection, so there is no update here.	Der Demomodus stellt keine Verbindung her, daher gibt es hier kein Update.
 	Demo mode only accepts files inside the demo data.	Der Demomodus nimmt nur Dateien innerhalb der Demodaten an.
 	Demo mode only accepts folders inside the demo data.	Der Demomodus nimmt nur Ordner innerhalb der Demodaten an.
 	Demo mode: everything shown here is invented demo data. Nothing on this PC is read or changed. “{alias}” stands for a temporary folder that is removed when this window closes.	Demomodus: Alles, was hier angezeigt wird, sind erfundene Demodaten. Auf diesem PC wird nichts gelesen oder geändert. „{alias}“ steht für einen temporären Ordner, der beim Schließen dieses Fensters entfernt wird.
@@ -146,6 +150,8 @@
 	Disk clean-up	Datenträgerbereinigung
 	Done	Fertig
 	Download history	Downloadverlauf
+	Downloading: {percent} %	Herunterladen: {percent} %
+	Downloading…	Herunterladen…
 	Edit on the browser page	Auf der Browserseite bearbeiten
 	Edit…	Bearbeiten…
 	Empty folder	Leerer Ordner
@@ -172,6 +178,9 @@
 	Freed {size}	{size} freigegeben
 	freed {size}, removed {removed}, skipped {skipped}	{size} freigegeben, {removed} entfernt, {skipped} übersprungen
 	Freed:	Freigegeben:
+	GitHub could not be reached (Windows error {code}).	GitHub war nicht erreichbar (Windows-Fehler {code}).
+	GitHub did not give the update (status {code}).	GitHub hat das Update nicht geliefert (Status {code}).
+	GitHub takes no more requests from this connection for now. Try again in an hour.	GitHub nimmt von diesem Anschluss vorerst keine Anfragen mehr an. Versuchen Sie es in einer Stunde erneut.
 	Has work that is not committed ({changed} changed, {untracked} new)	Enthält Arbeit ohne Commit ({changed} geändert, {untracked} neu)
 	Hide details	Details ausblenden
 	Hide files	Dateien ausblenden
@@ -193,6 +202,7 @@
 	Items removed:	Entfernte Elemente:
 	Items skipped	Übersprungene Elemente
 	Items skipped:	Übersprungene Elemente:
+	Its repository uses files in another place, so it was not checked	Das zugehörige Repository verwendet Dateien an einem anderen Ort, daher wurde er nicht geprüft
 	Keep	Behalten
 	Keep {site}	{site} beibehalten
 	Key	Schlüssel
@@ -215,6 +225,8 @@
 	location not usable	Speicherort nicht verwendbar
 	Locked: a session may still be running in it	Gesperrt: Möglicherweise läuft darin noch eine Sitzung
 	Looking at the files…	Die Dateien werden geprüft…
+	Looking for an update…	Update wird gesucht…
+	Looks for a newer version on GitHub. If there is one, it is downloaded, checked and installed right away. CleanCraft connects to the internet only when you press this button.	Sucht auf GitHub nach einer neueren Version. Gibt es eine, wird sie sofort heruntergeladen, geprüft und installiert. CleanCraft verbindet sich nur dann mit dem Internet, wenn Sie auf diese Schaltfläche klicken.
 	Maximize	Maximieren
 	Memory dumps of Windows	Speicherabbilder von Windows
 	method used: {method}	verwendete Methode: {method}
@@ -256,7 +268,7 @@
 	Not shredded:	Nicht geschreddert:
 	not useful on this drive	auf diesem Laufwerk nicht sinnvoll
 	nothing found	nichts gefunden
-	Nothing is written to the registry or to the program folder. The log holds times, counts, sizes and error codes; it holds a path only for an item that failed. Nothing is ever sent anywhere.	In die Registrierung und in den Programmordner wird nichts geschrieben. Das Protokoll enthält Zeiten, Anzahlen, Größen und Fehlercodes; einen Pfad enthält es nur für ein Element, bei dem ein Fehler auftrat. Es wird nie etwas irgendwohin gesendet.
+	Nothing is written to the registry. The program folder changes only when you press “Update”. The log holds times, counts, sizes and error codes; it holds a path only for an item that failed. Nothing about you or this PC is sent anywhere.	In die Registrierung wird nichts geschrieben. Der Programmordner ändert sich nur, wenn Sie auf „Update“ klicken. Das Protokoll enthält Zeiten, Anzahlen, Größen und Fehlercodes; einen Pfad enthält es nur bei einem Element, das fehlgeschlagen ist. Über Sie oder diesen PC wird nichts versendet.
 	Nothing to clean	Nichts zu bereinigen
 	Nothing was cleaned in the last 12 months.	In den letzten 12 Monaten wurde nichts bereinigt.
 	Nothing was cleaned.	Es wurde nichts bereinigt.
@@ -287,6 +299,7 @@
 	Pass {pass} of {passes} — {done} of {total}	Durchgang {pass} von {passes} — {done} von {total}
 	Path	Pfad
 	pending	ausstehend
+	Press again to cancel the update.	Zum Abbrechen des Updates erneut klicken.
 	Profile “{name}”	Profil „{name}“
 	Programs	Programme
 	Programs started at sign-in	Beim Anmelden gestartete Programme
@@ -396,11 +409,14 @@
 	The backup is deleted permanently. Its entries can then no longer be restored.	Die Sicherung wird endgültig gelöscht. Ihre Einträge können danach nicht mehr wiederhergestellt werden.
 	The CleanCraft authors	Die CleanCraft-Autoren
 	The demo data could not be removed completely. Look for a folder whose name starts with “cleancraft-demo-” in the temporary folder.	Die Demodaten konnten nicht vollständig entfernt werden. Suchen Sie im temporären Ordner nach einem Ordner, dessen Name mit „cleancraft-demo-“ beginnt.
+	The downloaded file did not match its checksum. It was deleted.	Die heruntergeladene Datei passte nicht zu ihrer Prüfsumme. Sie wurde gelöscht.
 	the drive is read-only	das Laufwerk ist schreibgeschützt
 	the file has more than one name (hard links)	die Datei hat mehr als einen Namen (feste Verknüpfungen)
 	The file's name and the fact that it existed can remain in the file system's change journal and in freed file-table entries. Very small files can be stored inside the file table itself; it is not documented whether an overwrite always reaches them.	Der Name der Datei und die Tatsache, dass es sie gab, können im Änderungsjournal des Dateisystems und in freigegebenen Einträgen der Dateitabelle erhalten bleiben. Sehr kleine Dateien können in der Dateitabelle selbst gespeichert sein; es ist nicht dokumentiert, ob ein Überschreiben sie immer erreicht.
 	The folders are deleted for good, with the files in them that Git ignores (for example .env and node_modules). This cannot be undone.	Die Ordner werden endgültig gelöscht, samt der darin enthaltenen Dateien, die Git ignoriert (zum Beispiel .env und node_modules). Dies kann nicht rückgängig gemacht werden.
 	The list is part of the program in English, as its authors publish it.	Die Liste ist Teil des Programms und steht auf Englisch da, so wie ihre Autoren sie veröffentlichen.
+	The new version is in place. Close CleanCraft and open it again to use it.	Die neue Version liegt bereit. Schließen Sie CleanCraft und öffnen Sie es erneut, um sie zu verwenden.
+	The newest version could not be read.	Die neueste Version konnte nicht gelesen werden.
 	The programs that are installed on this PC, as Windows lists them.	Die Programme, die auf diesem PC installiert sind, so wie Windows sie auflistet.
 	The run was cancelled. What had been removed by then stays removed.	Der Lauf wurde abgebrochen. Was bis dahin entfernt wurde, bleibt entfernt.
 	The run was cancelled. What had been restored by then stays restored.	Der Lauf wurde abgebrochen. Was bis dahin wiederhergestellt wurde, bleibt wiederhergestellt.
@@ -419,6 +435,8 @@
 	The undo backups are lost: removed registry entries and shortcuts can then no longer be put back.	Die Sicherungen gehen verloren: Entfernte Registrierungseinträge und Verknüpfungen können danach nicht mehr wiederhergestellt werden.
 	The uninstaller of {name} was not started. {reason}	Das Deinstallationsprogramm von {name} wurde nicht gestartet. {reason}
 	The uninstaller opens in its own window and asks its own questions. It gets the rights CleanCraft has. If Windows reports that it needs administrator rights, CleanCraft does not start it.	Das Deinstallationsprogramm öffnet sich in einem eigenen Fenster und stellt seine eigenen Fragen. Es erhält die Rechte, die CleanCraft hat. Meldet Windows, dass es Administratorrechte benötigt, startet CleanCraft es nicht.
+	The update could not be stored (Windows error {code}).	Das Update konnte nicht gespeichert werden (Windows-Fehler {code}).
+	The update was cancelled.	Das Update wurde abgebrochen.
 	The version, the licences, how CleanCraft works and what it never touches.	Die Version, die Lizenzen, wie CleanCraft arbeitet und was es nie anrührt.
 	the warning for this file was not confirmed	die Warnung zu dieser Datei wurde nicht bestätigt
 	The way there: open the Start menu, choose Settings, then Apps, then Installed apps. Find the program in the list and choose Uninstall there.	Der Weg dorthin: Öffnen Sie das Startmenü, wählen Sie „Einstellungen“, dann „Apps“, dann „Installierte Apps“. Suchen Sie das Programm in der Liste und wählen Sie dort „Deinstallieren“.
@@ -449,12 +467,15 @@
 	uninstaller running	Deinstallation läuft
 	Uninstall…	Deinstallieren…
 	Unknown	Unbekannt
+	Update	Update
 	Use system title bar	Systemtitelleiste verwenden
 	Used recently	Kürzlich genutzt
 	Value name	Wertname
 	Value name:	Wertname:
 	Version	Version
 	Version {version}	Version {version}
+	Version {version} is being installed. CleanCraft closes now and opens again afterwards.	Version {version} wird installiert. CleanCraft wird jetzt geschlossen und danach wieder geöffnet.
+	Version {version} is in place. Close CleanCraft and open it again to use it.	Version {version} liegt bereit. Schließen Sie CleanCraft und öffnen Sie es erneut, um sie zu verwenden.
 	What browser clean-up does not do	Was die Browserbereinigung nicht tut
 	What CleanCraft has cleaned on this PC. Only numbers are kept: no file names, paths, site names or registry data.	Was CleanCraft auf diesem PC bereinigt hat. Es werden nur Zahlen aufbewahrt: keine Dateinamen, Pfade, Websitenamen oder Registrierungsdaten.
 	What CleanCraft never touches	Was CleanCraft nie anrührt
@@ -463,6 +484,7 @@
 	will not be shredded: {reason}	wird nicht geschreddert: {reason}
 	Windows	Windows
 	Windows does not need registry cleaning to work well, and Microsoft does not support the use of registry cleaners. Removing a wrong entry can stop a program from working, and such damage is not always repairable. CleanCraft only lists entries that point to a file that no longer exists on a fixed drive of this PC, removes nothing you have not ticked, and writes a backup first that you can restore in the undo centre.	Windows braucht keine Bereinigung der Registrierung, um gut zu funktionieren, und Microsoft unterstützt die Verwendung von Registrierungsbereinigern nicht. Das Entfernen eines falschen Eintrags kann dazu führen, dass ein Programm nicht mehr funktioniert, und ein solcher Schaden lässt sich nicht immer beheben. CleanCraft listet nur Einträge auf, die auf eine Datei verweisen, die auf einem fest eingebauten Laufwerk dieses PCs nicht mehr vorhanden ist, entfernt nichts, was Sie nicht angekreuzt haben, und schreibt vorher eine Sicherung, die Sie unter „Rückgängig machen“ wiederherstellen können.
+	Windows Installer could not be started (Windows error {code}).	Windows Installer konnte nicht gestartet werden (Windows-Fehler {code}).
 	Windows lists no installed programs.	Windows listet keine installierten Programme auf.
 	Windows stores this file in a special way; overwriting may not reach the old data.	Windows speichert diese Datei auf besondere Weise; das Überschreiben erreicht die alten Daten möglicherweise nicht.
 	Windows Update download cache	Downloadcache von Windows Update

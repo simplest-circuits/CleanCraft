@@ -191,6 +191,18 @@ Read when section 18 of the specification was added, after 0.3.0.
 | CURSOR-WT | Worktrees | Cursor | https://cursor.com/docs/configuration/worktrees.md | Page | `~/.grok/worktrees/<repository>/<name>` (W-01). Does not name Cursor's own folder |
 | CURSOR-WT-FORUM | Configure worktree location; Windows: request to disable automatic worktree creation | Cursor forum | https://forum.cursor.com/t/configure-worktree-location/149222 ; https://forum.cursor.com/t/windows-request-to-disable-automatic-worktree-creation-critical-disk-space-issue/146189 | Page | `~/.cursor/worktrees/<repository>/<id>` (W-01). A weaker source than documentation: posts of users and staff |
 
+## Update on request
+
+Read when section 19 of the specification was added, for 0.4.0.
+
+| Id | Title | Publisher | URL | How read | Supports |
+|---|---|---|---|---|---|
+| GH-RELEASES | REST API endpoints for releases | GitHub Docs | https://docs.github.com/en/rest/releases/releases | Page | Latest release: neither draft nor prerelease; `assets` with `id`, `size`, `digest`; usable without sign-in (UP-02, UP-03) |
+| GH-ASSETS | REST API endpoints for release assets | GitHub Docs | https://docs.github.com/en/rest/releases/assets | Page | `Accept: application/octet-stream` gives the file, possibly by a redirect (UP-03) |
+| GH-BEST | Best practices for using the REST API | GitHub Docs | https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api | Page | Redirects have to be followed. The form `/repositories/<number>` is not described there; it was found by trying it (UP-02) |
+| MS-WINHTTP | WinHttpOpen, WinHttpConnect, WinHttpOpenRequest, WinHttpSendRequest, WinHttpQueryHeaders, WinHttpReadData, WinHttpSetTimeouts; Option flags | Microsoft Learn | A:winhttp/nf-winhttp-winhttpopen (and the others beside it) ; L:windows/win32/winhttp/option-flags | Page | The request (UP-08) |
+| MS-MSIEXEC | Standard installer command-line options | Microsoft Learn | L:windows/win32/msi/standard-installer-command-line-options | Page | `/passive`, `/norestart` (UP-04) |
+
 ## Examined, not used as a source for any rule
 
 | Page | Why not used |

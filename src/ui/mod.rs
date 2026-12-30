@@ -11,5 +11,6 @@ pub mod shared;
 pub mod texts;
 pub mod theme;
 pub mod titlebar;
+pub mod updater;
 pub mod widgets;
 pub mod worker;

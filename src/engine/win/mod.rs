@@ -13,6 +13,7 @@
 
 pub mod dynlib;
 pub mod fs;
+pub mod http;
 pub mod msi;
 pub mod process;
 pub mod random;

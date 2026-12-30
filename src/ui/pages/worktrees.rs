@@ -69,6 +69,9 @@ pub fn blocker_text(blocker: &Blocker) -> String {
         Blocker::NestedRepository => tr("Holds another repository"),
         Blocker::NotLocal => tr("Holds files that are not stored on this PC"),
         Blocker::NotRegistered => tr("No repository knows this folder, so it was not checked"),
+        Blocker::OutsidePaths => {
+            tr("Its repository uses files in another place, so it was not checked")
+        }
         Blocker::Unreadable(_) => tr("Could not be checked"),
     }
 }

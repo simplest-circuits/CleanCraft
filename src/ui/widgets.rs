@@ -808,6 +808,59 @@ pub fn badge_with(ui: &mut Ui, tone: Tone, icon: Option<Icon>, text: &str) -> Re
     response
 }
 
+/// A button of the bar at the top: a symbol and words in the size of a
+/// [`badge`], in the accent colour. It can be reached with the Tab key.
+pub fn bar_button(ui: &mut Ui, enabled: bool, icon: Icon, text: &str) -> Response {
+    let p = palette(ui);
+    let enabled = enabled && ui.is_enabled();
+    let font = FontId::new(p.caption, egui::FontFamily::Proportional);
+    let (accent, soft, edge) = tone_colours(ui, Tone::Info);
+    let ink = if enabled { accent } else { p.ink_disabled };
+    let galley = ui.painter().layout_no_wrap(text.to_owned(), font, ink);
+    let side = (p.caption + 1.5).round();
+    let content = galley.size().x + side + 4.0;
+    let size = Vec2::new(content + 20.0, galley.size().y + 8.0);
+    let sense = if enabled {
+        Sense::click()
+    } else {
+        Sense::hover()
+    };
+    let (rect, response) = ui.allocate_exact_size(size, sense);
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, text));
+    if ui.is_rect_visible(rect) {
+        let down = enabled && response.is_pointer_button_down_on();
+        let over = enabled && response.hovered();
+        let (fill, ink) = if down {
+            (p.pressed, p.on_hover)
+        } else if over {
+            (p.hover, p.on_hover)
+        } else if enabled {
+            (soft, ink)
+        } else {
+            (Color32::TRANSPARENT, ink)
+        };
+        let radius = pill(&p, size.y);
+        let painter = ui.painter();
+        painter.rect_filled(rect, radius, fill);
+        let line = if enabled { edge } else { p.divider };
+        painter.rect_stroke(rect, radius, Stroke::new(p.line, line), StrokeKind::Inside);
+        let left = rect.center().x - content / 2.0;
+        icons::paint(
+            ui,
+            icon,
+            Pos2::new(left + side / 2.0, rect.center().y),
+            side,
+            ink,
+        );
+        let at = Pos2::new(left + side + 4.0, rect.center().y - galley.size().y / 2.0);
+        painter.galley_with_override_text_color(at, galley, ink);
+        if response.has_focus() {
+            focus_ring(ui, rect, radius);
+        }
+    }
+    response
+}
+
 /// A framed, tinted box with wrapped text: notices, warnings, limits.
 pub fn note_box(ui: &mut Ui, tone: Tone, add: impl FnOnce(&mut Ui)) {
     let (ink, soft, edge) = tone_colours(ui, tone);
@@ -1103,6 +1156,7 @@ pub fn progress_text(progress: &Progress, show: &dyn Fn(&str) -> String) -> Stri
         Stage::Cleaning => tr("Cleaning…"),
         Stage::Shredding => tr("Shredding…"),
         Stage::Restoring => tr("Restoring…"),
+        Stage::Downloading => tr("Downloading…"),
     };
     let mut text = stage;
     let category = show(&texts::progress_category(&progress.category));

@@ -1,4 +1,4 @@
-# CleanCraft 0.3.0 — interface notes
+# CleanCraft 0.4.0 — interface notes
 
 How the graphical interface is built, which choices were made where `docs/spec.md` is silent, and
 what was and was not tested. Rule ids (G-04, Q-02, …) refer to the spec. The engine is described in
@@ -20,13 +20,15 @@ what was and was not tested. Rule ids (G-04, Q-02, …) refer to the spec. The e
   writes no file; everything CleanCraft keeps is written by the engine (F-01).
 - The interface is the module `cleancraft::ui` of the library, so that the page renders and the
   tests use exactly the code the window runs. `src/main.rs` only reads the command line.
-- The program makes no network connection. No dependency that opens one is used (no `links`
-  feature of eframe, no web or update crate); see section 9 for the DLL imports.
+- The program makes no network connection except when the user presses "Update" (section 19 of the
+  spec). No dependency that opens one is used (no `links` feature of eframe, no web or update
+  crate); see section 9 for the DLL imports.
 
 | File | Content |
 |---|---|
 | `src/ui/app.rs` | The window: the bar at the top with what G-04 asks for, navigation, notices, automatic clean-up, closing. |
 | `src/ui/titlebar.rs` | Who draws the window's frame, the window buttons, moving and resizing (section 4). |
+| `src/ui/updater.rs` | The button "Update" in the bar: its states, the worker, the messages (section 19 of the spec). |
 | `src/ui/run.rs` | Starts the window; creates and removes the demo fixture. |
 | `src/ui/shared.rs` | What every page shares: the `System`, settings, statistics, log, notices. |
 | `src/ui/pages/*.rs` | One file per page. |
@@ -70,6 +72,11 @@ its hover text and accessible description; the pages that have grey rows repeat 
 text, so it does not depend on hovering. Where CleanCraft draws the
 window's frame (the default on Windows), this bar is the title bar and ends with the three window
 buttons.
+
+The button "Update" (from 0.4.0) is the last thing in the bar before the window buttons. It shows
+"Update", then "Looking for an update…" and "Downloading: 42 %"; a press while it works cancels. The
+result is a message above the page. Its hover text says that this is the only time CleanCraft
+connects to the internet.
 
 Everything the spec fixes was followed: a scan is always its own step (G-02); nothing is removed
 without the confirmation the spec asks for; the fixed texts come from the engine's constants.
@@ -485,7 +492,7 @@ else), and the best quality that stays under 150 KB (never below quality 70). Th
 frame drawn again at 0.9375 pixels per point, not a scaled copy of the PNG, so its text is as
 sharp as that size allows.
 
-`store/shots/` holds the English, light, `primary` set: 11 PNG and 11 JPEG pictures. They show the
+`store/shots/` holds the English, light, `primary` set: 12 PNG and 12 JPEG pictures. They show the
 demo banner, because they are made from demo data, and the state with administrator rights.
 
 The renders need a graphics adapter (a software adapter is enough) and are therefore an example,

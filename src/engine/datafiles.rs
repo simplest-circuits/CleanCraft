@@ -74,7 +74,11 @@ impl DataDir {
                 }
             }
         }
-        for dir in [self.root.join("undo"), self.root.join("logs")] {
+        for dir in [
+            self.root.join("undo"),
+            self.root.join("logs"),
+            self.root.join("update"),
+        ] {
             match fs::remove_dir_all(&dir) {
                 Ok(()) => {}
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}

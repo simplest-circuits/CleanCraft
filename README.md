@@ -1,7 +1,8 @@
 # CleanCraft
 
 A PC clean-up program for Windows 10 and 11 that works only on your own PC: no telemetry, no
-account, no network connection. It shows what it found and removes only what you tick.
+account, and no network connection unless you press "Update". It shows what it found and removes
+only what you tick.
 
 Written in Rust, in English and German. Licence: MIT or Apache-2.0, at your choice.
 
@@ -40,7 +41,10 @@ one file, `%LOCALAPPDATA%\ArtCraft\themes\selection.json`, and never writes to i
 
 ## What it deliberately does not do
 
-- **No network.** The program contains no code that opens a connection and has no update check.
+- **No network, except for an update you ask for.** Only when you press "Update" at the top of the
+  window, CleanCraft asks GitHub for its newest release. If there is one, it is downloaded, checked
+  against its SHA-256 sum and installed. It never looks by itself, and it sends nothing about you
+  or your PC (GitHub sees your internet address, as every website does).
 - **No background service.** It runs only while its window is open.
 - **It never raises its own rights.** The program file asks for no administrator rights and has
   no "restart as administrator". The installer's Start menu entry is marked "Run as
@@ -64,7 +68,7 @@ Details and the reasons are in [docs/spec.md](docs/spec.md) and
 
 ## Install
 
-Download from the [releases page](https://github.com/simplest-circuits/CleanCraft/releases):
+Download from the [releases page](https://github.com/simplestsoft/CleanCraft/releases):
 
 - `cleancraft-<version>-windows-x64.msi`: installer
 - `cleancraft-<version>-windows-x64-portable.zip`: unpack and run `cleancraft.exe`
@@ -73,6 +77,11 @@ Download from the [releases page](https://github.com/simplest-circuits/CleanCraf
 The installer installs for all users into `Program Files\CleanCraft` and adds "CleanCraft" to the
 Start menu. That entry starts the program as administrator. The files are not code-signed, so
 Windows SmartScreen may warn on first start, and the consent prompt names an unknown publisher.
+
+**Updates.** Press "Update" at the top right. The installed version closes, Windows Installer puts
+the new one in place (without administrator rights Windows asks for them), and it opens again. A
+portable copy replaces its own program file; close and open it once afterwards. Versions before 0.4.0
+have no such button: install the new version over them.
 
 ## Try it without touching your PC
 
@@ -105,7 +114,8 @@ regenerates `THIRD-PARTY.md`.
 
 Settings, statistics (numbers only), a log and the undo backups, all in
 `%LOCALAPPDATA%\CleanCraft`. "Delete all CleanCraft data" on the "About and help" page removes
-the folder. Outside that folder it writes nothing of its own; the theme file of the ArtCraft apps
+the folder. Outside that folder it writes nothing of its own, except for an update you ask for; the
+theme file of the ArtCraft apps
 (see "How it looks") is only read.
 
 ## Accessibility

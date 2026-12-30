@@ -223,7 +223,10 @@ impl AboutPage {
                 &[("folder", &shared.show_path(shared.system.data.root()))],
             ));
             ui.label(tr(
-                "Nothing is written to the registry or to the program folder. The log holds times, counts, sizes and error codes; it holds a path only for an item that failed. Nothing is ever sent anywhere.",
+                "Nothing is written to the registry. The program folder changes only when you press “Update”. The log holds times, counts, sizes and error codes; it holds a path only for an item that failed. Nothing about you or this PC is sent anywhere.",
+            ));
+            ui.label(tr(
+                "CleanCraft connects to the internet only when you press “Update”: it then asks GitHub for its newest version and downloads it if there is one. GitHub sees the internet address of this connection, as with every website.",
             ));
             ui.label(tr(
                 "Removing CleanCraft from the PC leaves this folder in place.",

@@ -124,6 +124,8 @@ pub enum Stage {
     Shredding,
     /// Putting entries back (section 9).
     Restoring,
+    /// Fetching the update (section 19).
+    Downloading,
 }
 
 /// One progress report (G-21): current category and items done; for the

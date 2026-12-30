@@ -56,6 +56,7 @@ pub fn progress_category(category: &str) -> String {
         || category == "registry"
         || category == "shortcuts"
         || category == crate::engine::worktrees::FEATURE
+        || category == crate::engine::update::FEATURE
     {
         return String::new();
     }

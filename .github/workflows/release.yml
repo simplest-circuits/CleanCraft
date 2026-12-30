@@ -86,6 +86,18 @@ jobs:
           $target = (New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath
           if ([Environment]::ExpandEnvironmentVariables($target) -ne $exe) { throw "The Start menu entry points to $target" }
           Write-Host "The Start menu entry starts $target as administrator."
+          # What the program's own update does: the same package again, with
+          # the property that starts the program at the end.
+          $again = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" REINSTALL=ALL REINSTALLMODE=amus /passive /norestart CLEANCRAFT_RESTART=1 /l*v update.log" -Wait -PassThru
+          if ($again.ExitCode -ne 0) {
+            Get-Content update.log -Tail 80
+            throw "The update way failed with code $($again.ExitCode)"
+          }
+          if (-not (Select-String -Path update.log -Pattern 'Action start .*RestartCleanCraft' -Quiet)) { throw "The program is not started after an update" }
+          if (Select-String -Path install.log -Pattern 'Action start .*RestartCleanCraft' -Quiet) { throw "The program is started without being asked" }
+          Write-Host "An update starts the program again."
+          Get-Process cleancraft -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 2
           $remove = Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
           if ($remove.ExitCode -ne 0) { throw "Uninstall failed with code $($remove.ExitCode)" }
           foreach ($path in $exe, $link) {

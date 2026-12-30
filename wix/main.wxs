@@ -39,6 +39,21 @@
             Schedule='afterInstallInitialize'
             DowngradeErrorMessage='A newer version of [ProductName] is already installed. Setup will now exit.'/>
 
+        <!-- Set by CleanCraft's own update (src/engine/update.rs): the new version
+             is started when the installation has finished, with the rights of
+             the one that asked for it. -->
+        <Property Id='CLEANCRAFT_RESTART' Secure='yes'/>
+        <CustomAction
+            Id='RestartCleanCraft'
+            FileKey='ProgramFile'
+            ExeCommand=''
+            Execute='immediate'
+            Impersonate='yes'
+            Return='asyncNoWait'/>
+        <InstallExecuteSequence>
+            <Custom Action='RestartCleanCraft' After='InstallFinalize'>CLEANCRAFT_RESTART AND NOT REMOVE</Custom>
+        </InstallExecuteSequence>
+
         <Media Id='1' Cabinet='media1.cab' EmbedCab='yes'/>
 
         <Directory Id='TARGETDIR' Name='SourceDir'>

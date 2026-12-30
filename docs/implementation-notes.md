@@ -1,4 +1,4 @@
-# CleanCraft engine 0.3.0 — implementation notes
+# CleanCraft engine 0.4.0 — implementation notes
 
 Version 0.3.0 changes the interface (symbols, design, administrator rights as the usual state of the installed version); the engine got two small additions for it (section 9). The scope and the departures below were decided for 0.2.0 and hold unchanged.
 
@@ -200,7 +200,7 @@ The round gave the window its symbols and a friendlier design, and made "running
 - **Administrator rights.** Nothing in the engine changed for it. The executable keeps the `asInvoker` manifest, there is no "Restart as administrator", nothing is started with `runas`, and the process rules of section 7 stand. That the installed version usually runs with administrator rights comes from its Start menu entry (packaging, outside this crate).
 - **No new dependency.** The symbols are SVG files compiled into the program and drawn by CleanCraft's own code (`src/ui/icons.rs`); no SVG, image or icon-font crate was added.
 
-## 10. Worktrees of AI coding tools (after 0.3.0)
+## 10. Worktrees of AI coding tools (0.4.0)
 
 New module `engine::worktrees` for section 18 of the spec, with a page of its own.
 
@@ -215,3 +215,20 @@ New module `engine::worktrees` for section 18 of the spec, with a page of its ow
 - **Statistics.** A new kind of run, `worktrees`, with the category id `W-10`. A version of CleanCraft that does not know it cannot read a `stats.json` that contains it.
 - **Not covered.** Worktrees in a place the user chose in a tool's settings; entries in `.git/worktrees` whose folder is gone (`git worktree prune` removes them); worktrees on network drives and inside WSL. The scan report of the command line does not contain the feature.
 - **Panics in `gix`.** CleanCraft's own code does not panic, but the release build ends the process if a library does. The scan writes nothing, so nothing is lost by it.
+
+## 11. Update on request (0.4.0)
+
+New modules `engine::update` (section 19 of the spec) and `win::http` (one GET request with WinHTTP).
+
+- **No crate for HTTP.** Windows brings everything needed. A crate would have added a TLS library or several hundred thousand lines, and a second list of trusted certificates.
+- **`winhttp.dll` at call time.** It is not one of the libraries Windows always takes from the system directory. With an ordinary import, a file of that name beside a portable copy would be loaded at every start, possibly with administrator rights.
+- **A connection that ends early** is reported by WinHTTP as the normal end of the content. Size and checksum find it.
+- **Where the installer is stored.** Section 19, UP-04. Without administrator rights it lies in the user's data folder, where another program of the same user could exchange it before Windows Installer opens it; such a program could as well exchange any other installer the user starts.
+- **After the installation** the package starts the new version (custom action `RestartCleanCraft` in `wix/main.wxs`, only with the property `CLEANCRAFT_RESTART`). If the user declines Windows' prompt, the old version stays and CleanCraft remains closed.
+- **Portable copy.** Only the program file is replaced, not the text files that were unpacked with it.
+- **If the repository is created again** on GitHub, it gets a new number, and copies up to then find no update any more. `REPOSITORY_ID` in `src/engine/update.rs` has to follow.
+- **Tests.** Everything runs against a stand-in for GitHub and Windows Installer; `win::http` against a server on this PC. `github_answers_as_expected` asks the real GitHub and is run by hand. That the package starts the program again is tested by the release workflow.
+
+## 12. Paths named by a repository (0.4.0)
+
+A review of section 10 found three weaknesses, corrected before the feature was released (W-13): the folders above a worktree could have been exchanged for a link between the check and the deletion, and the `.git` file, the settings and the borrowed object folders of a repository could have made Windows contact a server and sign in there. `hold_parents`, `local_path` and `names_only_local_paths` in `engine::worktrees` prevent this.

@@ -1,4 +1,4 @@
-# CleanCraft engine API (0.3.0)
+# CleanCraft engine API (0.4.0)
 
 For the engineer who adds the interface. The engine is the library target `cleancraft` (`src/lib.rs`, modules under `src/engine/`). Rule ids (G-10, B-21, …) refer to `docs/spec.md`. What the engine does differently from the spec is in `docs/implementation-notes.md`.
 
@@ -167,6 +167,17 @@ std::thread::spawn(move || {
 - `ShredItem { path, is_folder, size, files, refusal, warnings }`. Show `refusal.reason()` for refused items and every `warning.text()` in the confirmation dialog. The dialog needs an "I understand" tick and shows `shredder::CONFIRM_TEXT`. Pass `warnings_confirmed = true` only if the dialog showed those warnings; otherwise files with a warning are refused.
 - Show `shredder::LIMITS` (M-40..M-44) in the information box and in Help.
 - `ShredReport { results, shredded, bytes, not_shredded, cancelled }`; `ShredResult { path, outcome, bytes, method_used }`; `outcome.to_string()` is `shredded`, `refused: <reason>` or `failed: <error>`. `method_used` is set when M-1 was replaced by M-2 (M-31).
+
+### 4.7a Update on request (`engine::update`, section 19)
+
+| Call | Changes the PC | Elevation |
+|---|---|---|
+| `update(&env, &GitHub, system.launcher(), &mut control) -> Result<UpdateOutcome, UpdateError>` | **yes** (stores and starts the installer, or replaces the program file) | Windows Installer asks for it |
+| `clean_up(&env)` | deletes the files an earlier update left | never |
+
+- `env` is `system.update_env()`; `None` in demo mode. Call `update` only on the user's press: it opens a connection.
+- After `InstallerStarted` the window has to close at once. After `Replaced` the new version is used from the next start on.
+- Progress: `Stage::Downloading` with `bytes_done` and `bytes_total`; before that nothing is reported.
 
 ### 4.8 Undo centre (`engine::undo`, section 9)
 
