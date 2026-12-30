@@ -565,9 +565,12 @@ fn names_only_local_paths(registered: &Registration) -> bool {
             return false;
         }
         for key in ["core.excludesFile", "core.attributesFile"] {
+            // Only a plain path from the drive on is understood here as Git
+            // understands it. `~`, `%(prefix)` and `:(optional)` are
+            // expanded and can then lead to a server.
             let foreign = config.strings(key).into_iter().flatten().any(|value| {
-                let value = value.to_string();
-                !value.starts_with('~') && local_path(&registered.common_dir, &value).is_none()
+                let value = value.to_string().replace('/', "\\");
+                !is_drive_path(&value) || local_path(&registered.common_dir, &value).is_none()
             });
             if foreign {
                 return false;
@@ -992,40 +995,87 @@ fn removal_name(path: &Path) -> Option<PathBuf> {
         .find(|candidate| candidate.symlink_metadata().is_err())
 }
 
-/// Holds every folder above `path` open until the value is dropped. Windows
-/// lets nobody rename, delete or replace them meanwhile, so `path` keeps
-/// its meaning between a check and the deletion: without this, another
-/// program could put a link in the way and have CleanCraft, which often
-/// runs with administrator rights, delete something else.
-fn hold_parents(path: &Path) -> Result<Vec<File>, ItemOutcome> {
+/// The folders above something that is being removed; see [`hold_parents`].
+struct Held {
+    /// Goes first, so that the folders are free only after it.
+    _marker: Option<File>,
+    _folders: Vec<File>,
+}
+
+/// Holds every folder above `path` in its place until the value is dropped,
+/// so that `path` keeps its meaning between a check and the deletion:
+/// without this, another program could put a link in the way and have
+/// CleanCraft, which often runs with administrator rights, delete something
+/// else.
+///
+/// Two things are needed. An open folder cannot be renamed, deleted or
+/// replaced. But an empty one can be turned into a link while it is open;
+/// so a file of CleanCraft's own, which nobody else can open and which
+/// Windows deletes with its handle, keeps the innermost folder from getting
+/// empty. The others hold the next one.
+fn hold_parents(path: &Path) -> Result<Held, ItemOutcome> {
     use std::os::windows::fs::{MetadataExt, OpenOptionsExt};
     const FILE_LIST_DIRECTORY: u32 = 0x1;
+    const DELETE: u32 = 0x0001_0000;
     const SHARE_READ_WRITE: u32 = 0x1 | 0x2;
     const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
     const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+    const FILE_FLAG_DELETE_ON_CLOSE: u32 = 0x0400_0000;
+    let failed = |e: std::io::Error| {
+        ItemOutcome::from_delete_error(e.raw_os_error().map_or(0, i32::cast_unsigned))
+    };
+    let is_plain = |folder: &File| {
+        folder.metadata().is_ok_and(|meta| {
+            meta.file_attributes() & (ATTR_DIRECTORY | ATTR_REPARSE_POINT) == ATTR_DIRECTORY
+        })
+    };
     let mut parents: Vec<&Path> = path.ancestors().skip(1).collect();
     // The root of the drive cannot be replaced.
     parents.pop();
-    let mut held = Vec::new();
-    // From the outside in: what is held already cannot change any more.
-    for parent in parents.into_iter().rev() {
+    let mut folders = Vec::new();
+    // From the outside in: what is held already cannot move any more.
+    for parent in parents.iter().rev() {
         let folder = std::fs::OpenOptions::new()
             .access_mode(FILE_LIST_DIRECTORY)
             .share_mode(SHARE_READ_WRITE)
             .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
             .open(format!(r"\\?\{}", parent.to_string_lossy()))
-            .map_err(|e| {
-                ItemOutcome::from_delete_error(e.raw_os_error().map_or(0, i32::cast_unsigned))
-            })?;
-        let plain = folder.metadata().is_ok_and(|meta| {
-            meta.file_attributes() & (ATTR_DIRECTORY | ATTR_REPARSE_POINT) == ATTR_DIRECTORY
-        });
-        if !plain {
+            .map_err(failed)?;
+        if !is_plain(&folder) {
             return Err(ItemOutcome::SkippedChanged);
         }
-        held.push(folder);
+        folders.push(folder);
     }
-    Ok(held)
+    let Some(innermost) = parents.first() else {
+        return Ok(Held {
+            _marker: None,
+            _folders: folders,
+        });
+    };
+    let mut number = [0; 16];
+    win::random::fill_random(&mut number).map_err(ItemOutcome::Failed)?;
+    let place = innermost.join(format!(
+        "cleancraft-{:032x}.tmp",
+        u128::from_le_bytes(number)
+    ));
+    let marker = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .access_mode(win::fs::GENERIC_WRITE | DELETE)
+        .share_mode(win::fs::SHARE_NONE)
+        .custom_flags(FILE_FLAG_DELETE_ON_CLOSE)
+        .open(format!(r"\\?\{}", place.to_string_lossy()))
+        .map_err(failed)?;
+    // From here on none of the folders can become a link. Did one before,
+    // the file lies elsewhere now.
+    let real = win::fs::final_path(&marker).map_err(ItemOutcome::from_delete_error)?;
+    if normalized(&real) != normalized(&place) || !folders.iter().all(is_plain) {
+        return Err(ItemOutcome::SkippedChanged);
+    }
+    Ok(Held {
+        _marker: Some(marker),
+        _folders: folders,
+    })
 }
 
 /// W-10: takes the worktree out of the tool's sight, then out of the
@@ -1628,6 +1678,13 @@ mod tests {
         for line in [
             "excludesFile = //server.invalid/share/ignore",
             r"attributesFile = \\\\server.invalid\\share\\attributes",
+            // What Git expands before it opens the file.
+            "excludesFile = ~///server.invalid/share/ignore",
+            r"excludesFile = ~/\\\\server.invalid\\share\\ignore",
+            "excludesFile = ~somebody/ignore",
+            "excludesFile = %(prefix)///server.invalid/share/ignore",
+            "attributesFile = :(optional)//server.invalid/share/attributes",
+            "excludesFile = C:/ignore\n\texcludesFile = //server.invalid/share/ignore",
             "worktree = C:/somewhere/else",
         ] {
             write_file(
@@ -1636,6 +1693,12 @@ mod tests {
             );
             assert_eq!(f.only().blocker, Some(Blocker::OutsidePaths), "{line}");
         }
+        let ignore = f.tmp.path().to_string_lossy().replace('\\', "/");
+        write_file(
+            &common.join("config"),
+            format!("{config}[core]\n\texcludesFile = {ignore}/ignore\n").as_bytes(),
+        );
+        assert_eq!(f.only().blocker, None);
         write_file(&common.join("config"), config.as_bytes());
         let alternates = common.join("objects").join("info").join("alternates");
         write_file(&alternates, b"//server.invalid/share/objects\n");
@@ -1683,6 +1746,49 @@ mod tests {
         std::fs::rename(&parent, &other).expect("rename");
         make_junction(&parent, &other);
         assert_eq!(hold_parents(&path).err(), Some(ItemOutcome::SkippedChanged));
+    }
+
+    #[test]
+    fn w13_a_held_folder_cannot_become_a_link_when_it_is_emptied() {
+        use crate::engine::win::fs::turn_into_junction;
+        const ERROR_DIR_NOT_EMPTY: u32 = 145;
+        let tmp = TempDir::new("held");
+        let parent = tmp.path().join("worktrees");
+        let path = parent.join("old");
+        let elsewhere = tmp.path().join("elsewhere");
+        write_file(&elsewhere.join("old").join("precious.txt"), b"x");
+        std::fs::create_dir_all(&path).expect("create");
+        let held = hold_parents(&path).expect("held");
+        std::fs::remove_dir(&path).expect("remove");
+        assert_eq!(
+            turn_into_junction(&parent, &elsewhere),
+            Err(ERROR_DIR_NOT_EMPTY)
+        );
+        let marker = std::fs::read_dir(&parent)
+            .expect("list")
+            .next()
+            .expect("marker")
+            .expect("entry");
+        assert!(std::fs::remove_file(marker.path()).is_err());
+        assert_eq!(delete_folder(&path), Ok(()));
+        assert!(elsewhere.join("old").join("precious.txt").exists());
+        // Without it the attack works; nothing of it stays behind.
+        drop(held);
+        assert_eq!(turn_into_junction(&parent, &elsewhere), Ok(()));
+        assert!(path.join("precious.txt").exists());
+        assert_eq!(hold_parents(&path).err(), Some(ItemOutcome::SkippedChanged));
+    }
+
+    #[test]
+    fn w13_a_link_in_place_of_the_folder_is_not_followed() {
+        let tmp = TempDir::new("link");
+        let target = tmp.path().join("target");
+        write_file(&target.join("precious.txt"), b"x");
+        let link = tmp.path().join("link");
+        assert!(make_junction(&link, &target));
+        assert_eq!(delete_folder(&link), Ok(()));
+        assert!(link.symlink_metadata().is_err());
+        assert!(target.join("precious.txt").exists());
     }
 
     #[test]

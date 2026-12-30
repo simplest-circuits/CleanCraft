@@ -14,10 +14,11 @@ use windows::Win32::Foundation::{CloseHandle, GetLastError, HANDLE};
 use windows::Win32::Storage::FileSystem::{
     CreateFileW, DeleteFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_MODE, FIND_FIRST_EX_FLAGS,
     FindClose, FindExInfoBasic, FindExSearchNameMatch, FindFirstFileExW, FindNextFileW,
-    FlushFileBuffers, GetDriveTypeW, GetFileAttributesExW, GetFileAttributesW,
-    GetFileExInfoStandard, GetFullPathNameW, GetLogicalDrives, GetVolumeInformationW,
-    GetVolumePathNameW, MOVE_FILE_FLAGS, MoveFileExW, OPEN_EXISTING, RemoveDirectoryW,
-    SetFileAttributesW, WIN32_FILE_ATTRIBUTE_DATA, WIN32_FIND_DATAW,
+    FlushFileBuffers, GETFINALPATHNAMEBYHANDLE_FLAGS, GetDriveTypeW, GetFileAttributesExW,
+    GetFileAttributesW, GetFileExInfoStandard, GetFinalPathNameByHandleW, GetFullPathNameW,
+    GetLogicalDrives, GetVolumeInformationW, GetVolumePathNameW, MOVE_FILE_FLAGS, MoveFileExW,
+    OPEN_EXISTING, RemoveDirectoryW, SetFileAttributesW, WIN32_FILE_ATTRIBUTE_DATA,
+    WIN32_FIND_DATAW,
 };
 use windows::core::PCWSTR;
 
@@ -395,6 +396,31 @@ pub fn probe_open(path: &Path, access: u32, share: u32) -> Result<(), u32> {
     Ok(())
 }
 
+/// `GetFinalPathNameByHandleW`: where an open file really lies, as
+/// `\\?\C:\…`, with every link on the way resolved.
+pub fn final_path(file: &std::fs::File) -> Result<PathBuf, u32> {
+    use std::os::windows::io::AsRawHandle;
+    let h = HANDLE(file.as_raw_handle());
+    let mut buffer = vec![0u16; 512];
+    loop {
+        // SAFETY: the handle belongs to `file`, which is borrowed for the
+        // call; the binding passes the length of `buffer`.
+        let length =
+            unsafe { GetFinalPathNameByHandleW(h, &mut buffer, GETFINALPATHNAMEBYHANDLE_FLAGS(0)) }
+                as usize;
+        if length == 0 {
+            // SAFETY: no preconditions.
+            return Err(unsafe { GetLastError() }.0);
+        }
+        // Longer than the buffer: the length that is needed.
+        if length > buffer.len() {
+            buffer.resize(length, 0);
+            continue;
+        }
+        return Ok(PathBuf::from(from_wide(&buffer)));
+    }
+}
+
 /// Flushes a file that was written through `std::fs` (F-03: "write, flush,
 /// then replace").
 pub fn flush_file(file: &std::fs::File) -> Result<(), u32> {
@@ -402,4 +428,54 @@ pub fn flush_file(file: &std::fs::File) -> Result<(), u32> {
     let h = HANDLE(file.as_raw_handle());
     // SAFETY: the handle belongs to `file`, which is borrowed for the call.
     unsafe { FlushFileBuffers(h) }.map_err(|e| code_of(&e))
+}
+
+/// Turns the empty folder `dir` into a junction to `target`, also while
+/// another handle holds it open: what a program would do that wants to
+/// redirect a deletion (W-13). `mklink` cannot do this.
+#[cfg(test)]
+pub fn turn_into_junction(dir: &Path, target: &Path) -> Result<(), u32> {
+    use std::os::windows::ffi::OsStrExt;
+    use std::os::windows::fs::OpenOptionsExt;
+    use std::os::windows::io::AsRawHandle;
+    use windows::Win32::System::IO::DeviceIoControl;
+    const FILE_WRITE_ATTRIBUTES: u32 = 0x100;
+    const BACKUP_SEMANTICS_OPEN_REPARSE_POINT: u32 = 0x0220_0000;
+    const FSCTL_SET_REPARSE_POINT: u32 = 0x0009_00A4;
+    const IO_REPARSE_TAG_MOUNT_POINT: u32 = 0xA000_0003;
+    let folder = std::fs::OpenOptions::new()
+        .access_mode(FILE_WRITE_ATTRIBUTES)
+        .share_mode(SHARE_ALL)
+        .custom_flags(BACKUP_SEMANTICS_OPEN_REPARSE_POINT)
+        .open(dir)
+        .map_err(|e| e.raw_os_error().map_or(0, i32::cast_unsigned))?;
+    let name: Vec<u8> = std::ffi::OsStr::new(r"\??\")
+        .encode_wide()
+        .chain(target.as_os_str().encode_wide())
+        .flat_map(u16::to_le_bytes)
+        .collect();
+    let length = u16::try_from(name.len()).expect("short path");
+    let mut data = IO_REPARSE_TAG_MOUNT_POINT.to_le_bytes().to_vec();
+    // Length of what follows, reserved, then offset and length of the
+    // target and of the name to show (empty), both ending with a zero.
+    for number in [length + 12, 0, 0, length, length + 2, 0] {
+        data.extend_from_slice(&number.to_le_bytes());
+    }
+    data.extend_from_slice(&name);
+    data.extend_from_slice(&[0; 4]);
+    // SAFETY: the handle belongs to `folder`; `data` is a complete reparse
+    // buffer that lives for the call.
+    unsafe {
+        DeviceIoControl(
+            HANDLE(folder.as_raw_handle()),
+            FSCTL_SET_REPARSE_POINT,
+            Some(data.as_ptr().cast()),
+            u32::try_from(data.len()).expect("short"),
+            None,
+            0,
+            None,
+            None,
+        )
+    }
+    .map_err(|e| code_of(&e))
 }
