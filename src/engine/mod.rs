@@ -22,6 +22,7 @@ pub mod target;
 pub(crate) mod testutil;
 pub mod undo;
 pub mod win;
+pub mod worktrees;
 
 #[cfg(test)]
 mod tests {
@@ -48,6 +49,7 @@ mod tests {
         result_type::<super::registry::backup::OpenRestorePoint>();
         result_type::<super::shortcuts::ShortcutScan>();
         result_type::<super::shortcuts::ShortcutRemoval>();
+        result_type::<super::worktrees::WorktreeScan>();
         result_type::<super::programs::Program>();
         result_type::<super::programs::UninstallPlan>();
         result_type::<super::programs::UninstallError>();
@@ -64,6 +66,7 @@ mod tests {
         shared::<super::system::System>();
         shared::<super::disk::DiskEnv>();
         shared::<super::browser::BrowserEnv>();
+        shared::<super::worktrees::WorktreeEnv>();
         shared::<super::datafiles::DataDir>();
     }
 }

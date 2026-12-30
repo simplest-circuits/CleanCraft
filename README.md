@@ -18,6 +18,7 @@ Written in Rust, in English and German. Licence: MIT or Apache-2.0, at your choi
 | Browser clean-up | Cache, cookies, browsing history and download history of Chromium-family browsers (Chrome, Chromium, Edge, Vivaldi, others by adding their folder); cache and cookies of Firefox. A list of sites whose cookies are kept. Bookmarks and saved passwords are never touched; a running browser is not cleaned. |
 | Broken registry entries | Five kinds of entries that point to a file that no longer exists. Nothing is ticked for you; a backup is written and read back before anything is removed. |
 | Broken shortcuts | Shortcuts whose target is gone. They are moved into the undo store, not deleted. |
+| Old worktrees | Git worktrees that sessions of Claude Code, Cursor, Codex, Windsurf and Grok left behind, with their packages and build output. Offered only if unused for 14 days (adjustable) and if nothing would be lost: no uncommitted work, no commit without a branch, not locked. Files that Git ignores, such as `.env`, are deleted with them. Nothing is ticked for you; branches and chats stay. This cannot be undone. |
 | Programs | The programs Windows lists as installed, with a button that starts a program's own uninstaller. |
 | Data shredder | Overwrites files before deleting them, with four methods, and says plainly where overwriting does not help (flash storage, snapshots, backups). |
 | Undo centre | Restores removed registry entries and shortcuts from their backups. |
@@ -51,6 +52,8 @@ one file, `%LOCALAPPDATA%\ArtCraft\themes\selection.json`, and never writes to i
   them in Windows Settings.
 - **It never offers your own files.** A clean-up location inside your user folder but outside
   the application-data folders (Downloads, for example) is not offered, even if Windows lists it.
+  The one exception is the page "Old worktrees", and only for folders that the AI coding tools
+  made and that hold no unsaved work.
 - **No script hosts.** It never starts PowerShell, `cmd /c` or similar. (One helper of the
   tests creates a directory junction with `cmd /c mklink`; it is compiled only into the tests.)
 - **No promises about speed.** Windows does not need its registry cleaned to run well, and the
@@ -90,7 +93,8 @@ cargo build --release
 cargo test
 ```
 
-`cargo test` needs no window and no GPU. Removal code is tested only against fixtures: temporary
+`cargo test` needs no window and no GPU, but Git on the search path (the worktree tests build real
+repositories). Removal code is tested only against fixtures: temporary
 folders, synthetic browser profiles and a throw-away registry subtree of the current user.
 
 Other commands: `cargo run --example make_icon` redraws the icon, `cargo run --example

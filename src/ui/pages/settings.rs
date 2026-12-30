@@ -7,7 +7,7 @@ use super::page_scroll;
 use crate::engine::common::parse_utc;
 use crate::engine::settings::{
     AUTOMATIC_INTERVAL_CHOICES, DUMP_AGE_CHOICES, Language, REPORT_AGE_CHOICES, Settings,
-    TEMP_AGE_CHOICES, Theme, UNDO_RETENTION_CHOICES,
+    TEMP_AGE_CHOICES, Theme, UNDO_RETENTION_CHOICES, WORKTREE_AGE_CHOICES,
 };
 use crate::engine::shredder::Method;
 use crate::ui::app::Page;
@@ -196,6 +196,30 @@ impl SettingsPage {
                         &DUMP_AGE_CHOICES,
                     );
                 });
+            });
+
+            widgets::section_with(
+                ui,
+                crate::ui::app::Page::Worktrees.icon(),
+                &tr("Old worktrees"),
+            );
+            widgets::card(ui, |ui| {
+                setting(
+                    ui,
+                    &tr("Age limit for worktrees"),
+                    &tr(
+                        "A worktree of an AI coding tool is only offered for removal when nothing in it has changed for this long.",
+                    ),
+                    |ui, name| {
+                        days_choice(
+                            ui,
+                            "age-worktrees",
+                            name,
+                            &mut s.worktree_age_days,
+                            &WORKTREE_AGE_CHOICES,
+                        );
+                    },
+                );
             });
 
             widgets::section_with(ui, crate::ui::icons::Icon::Shredder, &tr("Data shredder"));

@@ -20,6 +20,8 @@ pub const TEMP_AGE_CHOICES: [u32; 5] = [1, 3, 7, 14, 30];
 pub const REPORT_AGE_CHOICES: [u32; 3] = [7, 30, 90];
 /// Allowed age limits for dumps (D-05, D-06).
 pub const DUMP_AGE_CHOICES: [u32; 3] = [1, 7, 30];
+/// Allowed values for "Worktrees of AI coding tools unused for" (days, W-04).
+pub const WORKTREE_AGE_CHOICES: [u32; 5] = [3, 7, 14, 30, 90];
 /// Allowed retention periods for undo backups; `None` is "never".
 pub const UNDO_RETENTION_CHOICES: [u32; 3] = [30, 90, 365];
 /// Allowed automatic clean-up intervals, in days.
@@ -112,6 +114,14 @@ pub struct Settings {
     /// Age limits.
     #[serde(default)]
     pub age_days: AgeDays,
+    /// Days without a change before a worktree of an AI coding tool counts
+    /// as old (W-04). Written to the file only when it is not the default,
+    /// so that a file without it keeps the shape of F-04.
+    #[serde(
+        default = "default_worktree_age",
+        skip_serializing_if = "is_default_worktree_age"
+    )]
+    pub worktree_age_days: u32,
     /// Default shredder method, `M-1`..`M-4`.
     #[serde(default = "default_method")]
     pub shredder_method: String,
@@ -127,6 +137,14 @@ pub struct Settings {
     /// Automatic clean-up.
     #[serde(default)]
     pub automatic: Automatic,
+}
+
+fn default_worktree_age() -> u32 {
+    14
+}
+
+fn is_default_worktree_age(days: &u32) -> bool {
+    *days == default_worktree_age()
 }
 
 fn default_method() -> String {
@@ -150,6 +168,7 @@ impl Settings {
     pub fn defaults() -> Settings {
         Settings {
             shredder_method: default_method(),
+            worktree_age_days: default_worktree_age(),
             ..Settings::default()
         }
     }
@@ -166,6 +185,9 @@ impl Settings {
         }
         if !DUMP_AGE_CHOICES.contains(&self.age_days.dumps) {
             self.age_days.dumps = d.dumps;
+        }
+        if !WORKTREE_AGE_CHOICES.contains(&self.worktree_age_days) {
+            self.worktree_age_days = default_worktree_age();
         }
         if !SHREDDER_METHOD_CHOICES.contains(&self.shredder_method.as_str()) {
             self.shredder_method = default_method();

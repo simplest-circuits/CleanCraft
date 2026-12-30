@@ -198,7 +198,9 @@ impl AboutPage {
             widgets::bullets(
                 ui,
                 &[
-                    tr("Your documents, pictures, music, videos and downloads."),
+                    tr(
+                        "Your documents, pictures, music, videos and downloads. The only exception: old worktrees of AI coding tools that you tick yourself.",
+                    ),
                     tr(
                         "The Windows component store, a previous Windows installation, event logs, the paging and hibernation files, installer and driver folders.",
                     ),

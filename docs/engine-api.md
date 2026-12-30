@@ -131,6 +131,17 @@ std::thread::spawn(move || {
 - `ShortcutScan { shortcuts, examined }`; `BrokenShortcut { path, name, folder, target, needs_elevation, size, last_write }`. Show `shortcuts::CONFIRM_TEXT` in the confirmation.
 - `ShortcutRemoval { backup_id, backup_dir, results, moved, bytes, skipped, cancelled }`; `ShortcutResult::text()` is the result text.
 
+### 4.5a Worktrees of AI coding tools (`engine::worktrees`, section 18)
+
+| Call | Changes the PC | Elevation |
+|---|---|---|
+| `scan_worktrees(&system.worktree_env(&settings, now), &mut control) -> WorktreeScan` | no | never |
+| `remove_worktrees(&env, &items, &mut control) -> CleanReport` | **yes** (deletes for good) | never |
+
+- `WorktreeScan { worktrees, cancelled }`; `Worktree { path, tool, kind, repository, branch, head, last_used, size, files, ignored, blocker }`. Only entries with `removable()` may be ticked; `blocker` says why another one stays.
+- Pass the ticked entries unchanged. Each is examined again; one that differs from the scan is `skipped: changed since scan`.
+- Record a run with `records::worktrees_record` and `records::failed_in_worktrees`.
+
 ### 4.6 Programs (`engine::programs`, section 7)
 
 | Call | Changes the PC | Elevation |
@@ -187,7 +198,7 @@ records::log_run(&logger, Utc::now(), &record, &records::failed_in_disk(&results
 
 ### 4.10 Settings (`engine::settings`, section 11)
 
-`SettingsStore { settings, origin }`; `Settings { language, theme, system_title_bar, age_days { temp, reports_logs, dumps }, shredder_method, keep_sites, extra_browser_folders, undo_retention_days, automatic { enabled, interval_days, last_run_utc } }`. Allowed values: `TEMP_AGE_CHOICES`, `REPORT_AGE_CHOICES`, `DUMP_AGE_CHOICES`, `UNDO_RETENTION_CHOICES`, `AUTOMATIC_INTERVAL_CHOICES`, `SHREDDER_METHOD_CHOICES`. `save` writes atomically; `reset()` restores the defaults and touches neither statistics nor backups (A-06). `system_title_bar` (default `false`) is the interface's "Use system title bar"; it is written to `settings.json` only when it is `true`, so the file of F-04 keeps its documented shape otherwise, and a file without the field reads as `false`.
+`SettingsStore { settings, origin }`; `Settings { language, theme, system_title_bar, age_days { temp, reports_logs, dumps }, shredder_method, keep_sites, extra_browser_folders, undo_retention_days, worktree_age_days, automatic { enabled, interval_days, last_run_utc } }`. Allowed values: `TEMP_AGE_CHOICES`, `REPORT_AGE_CHOICES`, `DUMP_AGE_CHOICES`, `WORKTREE_AGE_CHOICES`, `UNDO_RETENTION_CHOICES`, `AUTOMATIC_INTERVAL_CHOICES`, `SHREDDER_METHOD_CHOICES`. `save` writes atomically; `reset()` restores the defaults and touches neither statistics nor backups (A-06). `system_title_bar` (default `false`) is the interface's "Use system title bar"; it is written to `settings.json` only when it is `true`, so the file of F-04 keeps its documented shape otherwise, and a file without the field reads as `false`.
 
 ## 5. Calls that need elevation, in one place
 

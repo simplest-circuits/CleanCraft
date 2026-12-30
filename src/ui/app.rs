@@ -15,7 +15,7 @@ use super::icons::{self, Icon};
 use super::pages::{
     about::AboutPage, browsers::BrowsersPage, disk::DiskPage, programs::ProgramsPage,
     quick::QuickPage, registry::RegistryPage, settings::SettingsPage, shortcuts::ShortcutsPage,
-    shredder::ShredderPage, statistics::StatisticsPage, undo::UndoPage,
+    shredder::ShredderPage, statistics::StatisticsPage, undo::UndoPage, worktrees::WorktreesPage,
 };
 use super::shared::{Notice, Shared};
 use super::theme::{self, Theming, palette};
@@ -47,6 +47,8 @@ pub enum Page {
     Registry,
     /// Section 6.
     Shortcuts,
+    /// Section 18.
+    Worktrees,
     /// Section 7.
     Programs,
     /// Section 8.
@@ -63,12 +65,13 @@ pub enum Page {
 
 impl Page {
     /// Every page, in navigation order.
-    pub const ALL: [Page; 11] = [
+    pub const ALL: [Page; 12] = [
         Page::Quick,
         Page::Disk,
         Page::Browsers,
         Page::Registry,
         Page::Shortcuts,
+        Page::Worktrees,
         Page::Programs,
         Page::Shredder,
         Page::Undo,
@@ -85,6 +88,7 @@ impl Page {
             Page::Browsers => tr("Browser clean-up"),
             Page::Registry => tr("Broken registry entries"),
             Page::Shortcuts => tr("Broken shortcuts"),
+            Page::Worktrees => tr("Old worktrees"),
             Page::Programs => tr("Programs"),
             Page::Shredder => tr("Data shredder"),
             Page::Undo => tr("Undo centre"),
@@ -102,6 +106,7 @@ impl Page {
             Page::Browsers => Icon::Globe,
             Page::Registry => Icon::FolderTree,
             Page::Shortcuts => Icon::Unlink,
+            Page::Worktrees => Icon::Files,
             Page::Programs => Icon::Package,
             Page::Shredder => Icon::Shredder,
             Page::Undo => Icon::Undo,
@@ -119,6 +124,7 @@ impl Page {
             Page::Browsers => "browser-clean-up",
             Page::Registry => "registry",
             Page::Shortcuts => "shortcuts",
+            Page::Worktrees => "worktrees",
             Page::Programs => "programs",
             Page::Shredder => "shredder",
             Page::Undo => "undo-centre",
@@ -160,6 +166,8 @@ pub struct App {
     pub registry: RegistryPage,
     /// Section 6.
     pub shortcuts: ShortcutsPage,
+    /// Section 18.
+    pub worktrees: WorktreesPage,
     /// Section 7.
     pub programs: ProgramsPage,
     /// Section 8.
@@ -237,6 +245,7 @@ impl App {
             browsers: BrowsersPage::default(),
             registry: RegistryPage::default(),
             shortcuts: ShortcutsPage::default(),
+            worktrees: WorktreesPage::default(),
             programs: ProgramsPage::default(),
             shredder,
             undo: UndoPage::default(),
@@ -279,6 +288,7 @@ impl App {
             || self.browsers.busy()
             || self.registry.busy()
             || self.shortcuts.busy()
+            || self.worktrees.busy()
             || self.programs.busy()
             || self.shredder.busy()
             || self.undo.busy()
@@ -302,6 +312,7 @@ impl App {
         self.browsers.cancel();
         self.registry.cancel();
         self.shortcuts.cancel();
+        self.worktrees.cancel();
         self.shredder.cancel();
         self.undo.cancel();
     }
@@ -346,6 +357,7 @@ impl App {
         self.browsers.collect(shared);
         self.registry.collect(shared);
         self.shortcuts.collect(shared);
+        self.worktrees.collect(shared);
         self.programs.collect(shared);
         self.shredder.collect(shared);
         self.undo.collect(shared);
@@ -715,6 +727,7 @@ impl App {
             Page::Browsers => self.browsers.ui(ui, shared),
             Page::Registry => self.registry.ui(ui, shared),
             Page::Shortcuts => self.shortcuts.ui(ui, shared),
+            Page::Worktrees => self.worktrees.ui(ui, shared),
             Page::Programs => self.programs.ui(ui, shared),
             Page::Shredder => self.shredder.ui(ui, shared),
             Page::Undo => self.undo.ui(ui, shared),

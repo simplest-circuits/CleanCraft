@@ -12,6 +12,7 @@ pub mod shortcuts;
 pub mod shredder;
 pub mod statistics;
 pub mod undo;
+pub mod worktrees;
 
 use eframe::egui::{self, RichText, ScrollArea, Ui};
 

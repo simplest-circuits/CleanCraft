@@ -35,6 +35,17 @@ use super::target::{PathEnvironment, SystemPaths};
 use super::win;
 use super::win::msi::MsiProduct;
 use super::win::sys::{KnownFolder, known_folder};
+use super::worktrees::WorktreeEnv;
+
+/// The roots (`C:\`) of the fixed drives of this PC.
+fn fixed_drives() -> Vec<String> {
+    let drives = win::fs::logical_drives();
+    (0..26u8)
+        .filter(|bit| drives & (1u32 << bit) != 0)
+        .map(|bit| format!("{}:\\", char::from(b'A' + bit)))
+        .filter(|root| win::fs::drive_type(root) == win::fs::DRIVE_FIXED)
+        .collect()
+}
 
 /// The name of the data folder below `FOLDERID_LocalAppData` (F-01).
 pub const DATA_FOLDER_NAME: &str = "CleanCraft";
@@ -267,12 +278,6 @@ impl System {
                 csidl: Box::new(|_| None),
             };
         }
-        let drives = win::fs::logical_drives();
-        let fixed_drives = (0..26u8)
-            .filter(|bit| drives & (1u32 << bit) != 0)
-            .map(|bit| format!("{}:\\", char::from(b'A' + bit)))
-            .filter(|root| win::fs::drive_type(root) == win::fs::DRIVE_FIXED)
-            .collect();
         DiskEnv {
             guard: self.root_guard(),
             elevated: self.elevated,
@@ -290,7 +295,7 @@ impl System {
             nuget_scratch_var: std::env::var("NUGET_SCRATCH").ok(),
             nuget_plugins_cache_var: std::env::var("NUGET_PLUGINS_CACHE_PATH").ok(),
             reg: self.reg.clone(),
-            fixed_drives,
+            fixed_drives: fixed_drives(),
             // A reference that Windows could not expand stays in the text
             // between percent signs; such a value is not used.
             expand: Box::new(|text| {
@@ -391,6 +396,55 @@ impl System {
             paths: &SystemPaths,
             elevated: self.elevated,
         }
+    }
+
+    /// The environment of the worktree clean-up (section 18). The profile is
+    /// searched first, then the fixed drives without the folders of Windows,
+    /// of the installed programs and of other accounts.
+    pub fn worktree_env(&self, settings: &Settings, now: DateTime<Utc>) -> WorktreeEnv {
+        let mut excluded = vec![
+            self.windows.clone(),
+            self.program_data.clone(),
+            self.local_app_data.clone(),
+            self.roaming_app_data.clone(),
+            self.profile.join("AppData"),
+        ];
+        excluded.extend(self.program_folders.iter().cloned());
+        let mut env = WorktreeEnv {
+            search_roots: vec![self.profile.clone()],
+            excluded,
+            codex_home: None,
+            git_installation_configs: Vec::new(),
+            git_system_config: None,
+            user_git_config: false,
+            age_days: settings.worktree_age_days,
+            now,
+        };
+        // Demo mode uses no variable, no drive and no Git settings of the
+        // real PC.
+        if self.is_demo() {
+            return env;
+        }
+        env.excluded.push(self.profile.clone());
+        // The folder with the profiles of all accounts.
+        env.excluded
+            .extend(self.profile.parent().map(Path::to_path_buf));
+        env.search_roots
+            .extend(fixed_drives().into_iter().map(PathBuf::from));
+        env.codex_home = std::env::var_os("CODEX_HOME")
+            .map(PathBuf::from)
+            .filter(|home| home.is_absolute());
+        // Git for Windows installed for everyone, or for this account only.
+        env.git_installation_configs = self
+            .program_folders
+            .iter()
+            .cloned()
+            .chain([self.local_app_data.join("Programs")])
+            .map(|dir| dir.join(r"Git\etc\gitconfig"))
+            .collect();
+        env.git_system_config = Some(self.program_data.join(r"Git\config"));
+        env.user_git_config = true;
+        env
     }
 
     /// The environment of the program list (section 7).

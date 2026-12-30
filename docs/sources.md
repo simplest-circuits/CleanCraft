@@ -177,6 +177,20 @@ All sources were accessed on 2026-12-27. Ids are the ones used in `spec.md`.
 | NPM-CACHE | npm-cache; npm config | npm, Inc. / GitHub | https://docs.npmjs.com/cli/v11/commands/npm-cache ; https://docs.npmjs.com/cli/v11/using-npm/config | Summary | npm cache default folder on Windows, `_cacache`, self-healing (D-16) |
 | NUGET-FOLDERS | Managing the global packages, cache, and temp folders | Microsoft Learn | L:nuget/consume-packages/managing-the-global-packages-and-cache-folders | Summary | NuGet cache folders and their override variables (D-17) |
 
+## Git and AI coding tools (worktrees)
+
+Read when section 18 of the specification was added, after 0.3.0.
+
+| Id | Title | Publisher | URL | How read | Supports |
+|---|---|---|---|---|---|
+| GIT-WORKTREE | git-worktree | Git project | https://git-scm.com/docs/git-worktree | Page | Linked worktrees, `lock`, what `remove` refuses (W-03, W-06) |
+| GIT-LAYOUT | gitrepository-layout | Git project | https://git-scm.com/docs/gitrepository-layout | Page | `worktrees/<id>` with `gitdir`, `commondir`, `locked` (W-03, W-06) |
+| CLAUDE-WT | Run parallel sessions with worktrees; Desktop | Anthropic | https://code.claude.com/docs/en/worktrees.md ; https://code.claude.com/docs/en/desktop.md | Page | `.claude/worktrees/` at the top of the repository (W-01); worktrees are locked while in use |
+| CODEX-WT | Worktrees (Codex app) | OpenAI | https://developers.openai.com/codex/app/worktrees.md | Page | `$CODEX_HOME/worktrees`, detached `HEAD` (W-01, W-07) |
+| WINDSURF-WT | Worktrees | Windsurf | https://docs.windsurf.com/windsurf/cascade/worktrees.md | Page | `~/.windsurf/worktrees/<repository>/` (W-01) |
+| CURSOR-WT | Worktrees | Cursor | https://cursor.com/docs/configuration/worktrees.md | Page | `~/.grok/worktrees/<repository>/<name>` (W-01). Does not name Cursor's own folder |
+| CURSOR-WT-FORUM | Configure worktree location; Windows: request to disable automatic worktree creation | Cursor forum | https://forum.cursor.com/t/configure-worktree-location/149222 ; https://forum.cursor.com/t/windows-request-to-disable-automatic-worktree-creation-critical-disk-space-issue/146189 | Page | `~/.cursor/worktrees/<repository>/<id>` (W-01). A weaker source than documentation: posts of users and staff |
+
 ## Examined, not used as a source for any rule
 
 | Page | Why not used |

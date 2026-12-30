@@ -16,6 +16,13 @@
 
 # Texts of the interface, in the order of the English text.
 	(32-bit view)	(32-Bit-Ansicht)
+	A merge, rebase or similar operation is not finished	Ein Merge, Rebase oder ähnlicher Vorgang ist nicht abgeschlossen
+	A worktree of an AI coding tool is only offered for removal when nothing in it has changed for this long.	Ein Worktree eines KI-Programmierwerkzeugs wird nur dann zum Entfernen angeboten, wenn sich darin so lange nichts geändert hat.
+	Age limit for worktrees	Mindestalter für Worktrees
+	Branch:	Branch:
+	Branches, commits and the chats of the tools stay. A session that is opened again later no longer finds its folder.	Branches, Commits und die Chats der Werkzeuge bleiben erhalten. Eine Sitzung, die später wieder geöffnet wird, findet ihren Ordner nicht mehr vor.
+	Can be removed	Kann entfernt werden
+	Could not be checked	Konnte nicht geprüft werden
 	(Default)	(Standard)
 	35 passes, Gutmann 1996 pattern table	35 Durchgänge, Mustertabelle nach Gutmann 1996
 	A browser that is not found by itself can be added by its data folder. The browser shows that folder on its “about” page as the parent of the profile path.	Ein Browser, der nicht von selbst gefunden wird, kann über seinen Datenordner hinzugefügt werden. Der Browser zeigt diesen Ordner auf seiner „about“-Seite als übergeordneten Ordner des Profilpfads an.
@@ -141,6 +148,7 @@
 	Download history	Downloadverlauf
 	Edit on the browser page	Auf der Browserseite bearbeiten
 	Edit…	Bearbeiten…
+	Empty folder	Leerer Ordner
 	Entries	Einträge
 	Entry	Eintrag
 	Everything in the recycle bin of the selected drives is deleted for good.	Alles im Papierkorb der ausgewählten Laufwerke wird endgültig gelöscht.
@@ -150,8 +158,10 @@
 	File associations of the current user	Dateizuordnungen des aktuellen Benutzers
 	Files:	Dateien:
 	Finds shortcuts on the desktop, in the start menu and in “Send to” whose target no longer exists. Nothing is ticked for you.	Findet Verknüpfungen auf dem Desktop, im Startmenü und in „Senden an“, deren Ziel nicht mehr vorhanden ist. Nichts wird für Sie angekreuzt.
+	Finds the Git worktrees that sessions of Claude Code, Cursor, Codex, Windsurf and Grok left behind. Worktrees with unsaved work are never offered. Nothing is ticked for you.	Findet die Git-Worktrees, die Sitzungen von Claude Code, Cursor, Codex, Windsurf und Grok zurückgelassen haben. Worktrees mit ungesicherter Arbeit werden nie angeboten. Nichts wird für Sie angekreuzt.
 	Finds what is safe to remove: temporary files, archived error reports and browser caches. A scan only reads; nothing is removed before you press “Clean now”.	Findet, was sich gefahrlos entfernen lässt: temporäre Dateien, archivierte Fehlerberichte und Browsercaches. Ein Scan liest nur; nichts wird entfernt, bevor Sie „Jetzt bereinigen“ drücken.
 	Folder	Ordner
+	Folder:	Ordner:
 	Follow Windows	Wie Windows
 	For all accounts of this PC	Für alle Konten dieses PCs
 	For this account	Für dieses Konto
@@ -162,12 +172,19 @@
 	Freed {size}	{size} freigegeben
 	freed {size}, removed {removed}, skipped {skipped}	{size} freigegeben, {removed} entfernt, {skipped} übersprungen
 	Freed:	Freigegeben:
+	Has work that is not committed ({changed} changed, {untracked} new)	Enthält Arbeit ohne Commit ({changed} geändert, {untracked} neu)
 	Hide details	Details ausblenden
 	Hide files	Dateien ausblenden
 	Hide the files of {name}	Dateien ausblenden: {name}
+	Holds another repository	Enthält ein weiteres Repository
+	Holds commits that are on no branch	Enthält Commits, die auf keinem Branch liegen
+	Holds files that are not stored on this PC	Enthält Dateien, die nicht auf diesem PC gespeichert sind
+	Holds files whose changes Git was told to ignore	Enthält Dateien, deren Änderungen Git nicht melden soll
+	Holds Git references of its own	Enthält eigene Git-Referenzen
 	How CleanCraft works	So arbeitet CleanCraft
 	I understand	Ich habe verstanden
 	Icon, fonts and other assets	Symbol, Schriften und andere Bestandteile
+	Ignored by Git and deleted with the worktree:	Von Git ignoriert und mit dem Worktree gelöscht:
 	In this version, Firefox gets cache and cookies only; its browsing history and download history are not cleaned.	In dieser Version werden bei Firefox nur Cache und Cookies bereinigt, nicht der Browserverlauf und der Downloadverlauf.
 	in use	wird verwendet
 	in use by another program	wird von einem anderen Programm verwendet
@@ -186,6 +203,7 @@
 	Last automatic clean-up: {date}	Letzte automatische Bereinigung: {date}
 	Last changed	Zuletzt geändert
 	Last clean-up	Letzte Bereinigung
+	Last used	Zuletzt genutzt
 	Legacy Windows internet cache	Älterer Internetcache von Windows
 	Licence:	Lizenz:
 	Light	Hell
@@ -195,6 +213,7 @@
 	Lists files that Windows and programs left behind. Safe categories start ticked; categories marked “review first” are for you to decide.	Listet Dateien auf, die Windows und Programme zurückgelassen haben. Sichere Kategorien sind anfangs angekreuzt; über Kategorien mit dem Vermerk „erst prüfen“ entscheiden Sie selbst.
 	Lists registry entries that point to a file that no longer exists. Nothing is ticked for you.	Listet Registrierungseinträge auf, die auf eine nicht mehr vorhandene Datei verweisen. Nichts wird für Sie angekreuzt.
 	location not usable	Speicherort nicht verwendbar
+	Locked: a session may still be running in it	Gesperrt: Möglicherweise läuft darin noch eine Sitzung
 	Looking at the files…	Die Dateien werden geprüft…
 	Maximize	Maximieren
 	Memory dumps of Windows	Speicherabbilder von Windows
@@ -218,9 +237,12 @@
 	No profile found.	Kein Profil gefunden.
 	No program matches the search.	Kein Programm passt zur Suche.
 	No program of this list can be started here.	Kein Programm dieser Liste lässt sich hier starten.
+	No repository knows this folder, so it was not checked	Kein Repository kennt diesen Ordner, daher wurde er nicht geprüft
 	No restore point	Kein Wiederherstellungspunkt
 	No site is kept.	Keine Website wird beibehalten.
 	No supported browser was found. A Chromium-based browser can be added by its data folder below.	Es wurde kein unterstützter Browser gefunden. Ein Chromium-basierter Browser kann unten über seinen Datenordner hinzugefügt werden.
+	No worktree of an AI coding tool was found.	Es wurde kein Worktree eines KI-Programmierwerkzeugs gefunden.
+	none	keiner
 	None yet	Noch keine
 	not available	nicht verfügbar
 	Not available in demo mode.	Im Demomodus nicht verfügbar.
@@ -242,6 +264,7 @@
 	Nothing was removed. {reason}	Es wurde nichts entfernt. {reason}
 	Off: nothing is cleaned unless you press a button. There is no background service and no scheduled task.	Aus: Es wird nichts bereinigt, solange Sie keine Schaltfläche drücken. Es gibt keinen Hintergrunddienst und keine geplante Aufgabe.
 	Old Windows servicing and update logs	Alte Wartungs- und Updateprotokolle von Windows
+	Old worktrees	Alte Worktrees
 	Older error reports that Windows keeps in its archive.	Ältere Fehlerberichte, die Windows in seinem Archiv aufbewahrt.
 	Older files that programs left in your temporary folder.	Ältere Dateien, die Programme in Ihrem temporären Ordner zurückgelassen haben.
 	On	Ein
@@ -293,12 +316,15 @@
 	Removes cache, cookies, browsing history and download history of the browsers found on this PC. Only the cache starts ticked.	Entfernt Cache, Cookies, Browserverlauf und Downloadverlauf der Browser, die auf diesem PC gefunden wurden. Nur der Cache ist anfangs angekreuzt.
 	Removes everything that is ticked. Deletion is permanent; the files are not moved to the recycle bin.	Entfernt alles, was angekreuzt ist. Das Löschen ist endgültig; die Dateien werden nicht in den Papierkorb verschoben.
 	Removing CleanCraft from the PC leaves this folder in place.	Wenn CleanCraft vom PC entfernt wird, bleibt dieser Ordner bestehen.
+	Repository	Repository
+	Repository:	Repository:
 	Reset settings	Einstellungen zurücksetzen
 	Reset settings?	Einstellungen zurücksetzen?
 	Reset settings…	Einstellungen zurücksetzen…
 	Reset statistics	Statistik zurücksetzen
 	Reset statistics?	Statistik zurücksetzen?
 	Reset statistics…	Statistik zurücksetzen…
+	Rest of an unfinished removal	Rest einer unvollständigen Entfernung
 	Restore	Wiederherstellung
 	Restore all	Alle wiederherstellen
 	Restore down	Verkleinern
@@ -320,6 +346,8 @@
 	Search:	Suchen:
 	Select	Auswählen
 	Select a backup to see its entries.	Wählen Sie eine Sicherung aus, um ihre Einträge zu sehen.
+	Select all	Alle auswählen
+	Select none	Keine auswählen
 	Selected	Ausgewählt
 	Settings	Einstellungen
 	Settings, statistics, the log and all undo backups are deleted.	Einstellungen, Statistik, Protokoll und alle Sicherungen werden gelöscht.
@@ -339,6 +367,8 @@
 	Sites to keep… ({n})	Beizubehaltende Websites… ({n})
 	Sites with cookies	Websites mit Cookies
 	Size	Größe
+	{size} can be freed	{size} können freigegeben werden
+	{size} selected	{size} ausgewählt
 	skipped — close {name} and scan again	übersprungen — schließen Sie {name} und scannen Sie erneut
 	Slow: Windows saves the whole registry. Windows may skip it if a restore point was made in the last 24 hours.	Langsam: Windows sichert die gesamte Registrierung. Windows kann den Punkt auslassen, wenn in den letzten 24 Stunden bereits ein Wiederherstellungspunkt erstellt wurde.
 	Sort by this column	Nach dieser Spalte sortieren
@@ -353,6 +383,7 @@
 	Started from the Start menu entry of the installed version, CleanCraft runs with administrator rights. While it does, it starts no other program except Windows Installer: other uninstallers are not started, folders are not opened and no .reg file is written.	Über den Startmenüeintrag der installierten Version gestartet, wird CleanCraft mit Administratorrechten ausgeführt. Solange das so ist, startet es außer Windows Installer kein anderes Programm: Andere Deinstallationsprogramme werden nicht gestartet, Ordner werden nicht geöffnet und es wird keine .reg-Datei geschrieben.
 	State	Zustand
 	Statistics	Statistik
+	Stays	Bleibt erhalten
 	Stop	Anhalten
 	Stopping after the current item…	Wird nach dem aktuellen Element angehalten…
 	Teams starts more slowly next time and its diagnostic logs are deleted.	Teams startet beim nächsten Mal langsamer und seine Diagnoseprotokolle werden gelöscht.
@@ -368,6 +399,7 @@
 	the drive is read-only	das Laufwerk ist schreibgeschützt
 	the file has more than one name (hard links)	die Datei hat mehr als einen Namen (feste Verknüpfungen)
 	The file's name and the fact that it existed can remain in the file system's change journal and in freed file-table entries. Very small files can be stored inside the file table itself; it is not documented whether an overwrite always reaches them.	Der Name der Datei und die Tatsache, dass es sie gab, können im Änderungsjournal des Dateisystems und in freigegebenen Einträgen der Dateitabelle erhalten bleiben. Sehr kleine Dateien können in der Dateitabelle selbst gespeichert sein; es ist nicht dokumentiert, ob ein Überschreiben sie immer erreicht.
+	The folders are deleted for good, with the files in them that Git ignores (for example .env and node_modules). This cannot be undone.	Die Ordner werden endgültig gelöscht, samt der darin enthaltenen Dateien, die Git ignoriert (zum Beispiel .env und node_modules). Dies kann nicht rückgängig gemacht werden.
 	The list is part of the program in English, as its authors publish it.	Die Liste ist Teil des Programms und steht auf Englisch da, so wie ihre Autoren sie veröffentlichen.
 	The programs that are installed on this PC, as Windows lists them.	Die Programme, die auf diesem PC installiert sind, so wie Windows sie auflistet.
 	The run was cancelled. What had been removed by then stays removed.	Der Lauf wurde abgebrochen. Was bis dahin entfernt wurde, bleibt entfernt.
@@ -375,6 +407,7 @@
 	The run was cancelled. What had been shredded by then is gone.	Der Lauf wurde abgebrochen. Was bis dahin geschreddert wurde, ist verloren.
 	The scan found nothing in the safe categories.	Der Scan hat in den sicheren Kategorien nichts gefunden.
 	The scan looks at the safe categories only and changes nothing.	Der Scan betrachtet nur die sicheren Kategorien und ändert nichts.
+	The scan was cancelled. The list may not be complete.	Der Scan wurde abgebrochen. Die Liste ist möglicherweise nicht vollständig.
 	The settings file could not be read. This session starts with the default settings.	Die Einstellungsdatei konnte nicht gelesen werden. Diese Sitzung beginnt mit den Standardeinstellungen.
 	The settings file was written by another version of CleanCraft. It is left unchanged; this session uses the default settings and does not save changes to them.	Die Einstellungsdatei wurde von einer anderen Version von CleanCraft geschrieben. Sie bleibt unverändert; diese Sitzung verwendet die Standardeinstellungen und speichert Änderungen daran nicht.
 	The shortcuts are moved to CleanCraft's undo store and can be put back from the undo centre.	Die Verknüpfungen werden in den Sicherungsspeicher von CleanCraft verschoben und können unter „Rückgängig machen“ wiederhergestellt werden.
@@ -407,6 +440,7 @@
 	Three passes, random data	Drei Durchgänge, Zufallsdaten
 	Tick to remove this entry	Ankreuzen, um diesen Eintrag zu entfernen
 	To remove this program, use Windows Settings > Apps > Installed apps.	Um dieses Programm zu entfernen, verwenden Sie die Windows-Einstellungen > Apps > Installierte Apps.
+	Tool	Werkzeug
 	Total size:	Gesamtgröße:
 	Total:	Gesamt:
 	Undo centre	Rückgängig machen
@@ -414,7 +448,9 @@
 	Uninstall {name}…	{name} deinstallieren…
 	uninstaller running	Deinstallation läuft
 	Uninstall…	Deinstallieren…
+	Unknown	Unbekannt
 	Use system title bar	Systemtitelleiste verwenden
+	Used recently	Kürzlich genutzt
 	Value name	Wertname
 	Value name:	Wertname:
 	Version	Version
@@ -434,10 +470,11 @@
 	Wiping free space is not offered. Windows has its own command for that (cipher /w).	Das Überschreiben von freiem Speicherplatz wird nicht angeboten. Windows hat dafür einen eigenen Befehl (cipher /w).
 	With administrator rights, only Windows Installer uninstallers are started here	Mit Administratorrechten werden hier nur Deinstallationen über Windows Installer gestartet
 	Working…	In Arbeit…
+	Worktree	Worktree
 	You can also drop files and folders onto this window.	Sie können Dateien und Ordner auch auf dieses Fenster ziehen.
 	You may miss this data. Look at the list before you tick it.	Diese Daten könnten Ihnen fehlen. Sehen Sie sich die Liste an, bevor Sie sie ankreuzen.
 	You will be signed out of websites that are not on your keep list.	Sie werden von Websites abgemeldet, die nicht auf Ihrer Liste der beizubehaltenden Websites stehen.
-	Your documents, pictures, music, videos and downloads.	Ihre Dokumente, Bilder, Musik, Videos und Downloads.
+	Your documents, pictures, music, videos and downloads. The only exception: old worktrees of AI coding tools that you tick yourself.	Ihre Dokumente, Bilder, Musik, Videos und Downloads. Einzige Ausnahme: alte Worktrees von KI-Programmierwerkzeugen, die Sie selbst ankreuzen.
 	{context}: Windows error {code}	{context}: Windows-Fehler {code}
 	{context}: {message}	{context}: {message}
 	{done} items	{done} Elemente
@@ -458,6 +495,7 @@
 @plural	in {n} clean-up|in {n} clean-ups	in {n} Bereinigung|in {n} Bereinigungen
 @plural	Remove {n} registry entry?|Remove {n} registry entries?	{n} Registrierungseintrag entfernen?|{n} Registrierungseinträge entfernen?
 @plural	Remove {n} shortcut?|Remove {n} shortcuts?	{n} Verknüpfung entfernen?|{n} Verknüpfungen entfernen?
+@plural	Remove {n} worktree for good?|Remove {n} worktrees for good?	{n} Worktree endgültig entfernen?|{n} Worktrees endgültig entfernen?
 @plural	There is {n} undo backup at the moment.|There are {n} undo backups at the moment.	Derzeit gibt es {n} Sicherung.|Derzeit gibt es {n} Sicherungen.
 @plural	Your keep list has {n} site.|Your keep list has {n} sites.	Ihre Liste der beizubehaltenden Websites enthält {n} Website.|Ihre Liste der beizubehaltenden Websites enthält {n} Websites.
 @plural	{n} byte|{n} bytes	{n} Byte|{n} Bytes

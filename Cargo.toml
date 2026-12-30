@@ -29,6 +29,10 @@ craft-theme-store = { git = "https://github.com/storytold/craft-libs", rev = "28
 craft-window = { git = "https://github.com/storytold/craft-libs", rev = "28899c898fd68a822e882e3628b60bd774f0a7bc", features = ["ui"] }
 # The window: egui on the wgpu renderer. No "links" feature: the program opens no URL.
 eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu"] }
+# Reads Git repositories for the worktree clean-up: is a worktree unchanged, is its commit kept
+# elsewhere. Pure Rust, so no git.exe is started; no network feature is turned on. See
+# docs/implementation-notes.md, section 10.
+gix = { version = "0.91", default-features = false, features = ["dirwalk", "index", "parallel", "revision", "sha1", "status"] }
 # The Windows file and folder pickers (shredder, "Add a browser folder").
 rfd = { version = "0.17", default-features = false }
 rusqlite = { version = "0.44", features = ["bundled"] }

@@ -33,6 +33,8 @@ pub enum RunKind {
     Registry,
     /// Broken shortcuts.
     Shortcuts,
+    /// Old worktrees of AI coding tools.
+    Worktrees,
     /// Data shredder.
     Shredder,
     /// Automatic clean-up.

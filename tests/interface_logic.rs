@@ -16,9 +16,11 @@ use cleancraft::engine::demo::DemoFixture;
 use cleancraft::engine::disk::{CategoryStatus, Rating, scan_disk};
 use cleancraft::engine::quick::scan_quick;
 use cleancraft::engine::registry::scan_registry;
+use cleancraft::engine::settings::Settings;
 use cleancraft::engine::shortcuts::scan_shortcuts;
 use cleancraft::engine::system::System;
-use cleancraft::ui::pages::{browsers, disk, quick, registry, shortcuts};
+use cleancraft::engine::worktrees::scan_worktrees;
+use cleancraft::ui::pages::{browsers, disk, quick, registry, shortcuts, worktrees};
 use cleancraft::ui::shared::Shared;
 
 /// Runs `work` with a control that is never cancelled.
@@ -230,6 +232,22 @@ fn check_registry(system: &System) {
     }
 }
 
+/// Only a worktree that can be removed counts as selected, whatever the
+/// ticks say.
+fn check_worktrees(system: &System) {
+    let settings = Settings::defaults();
+    let env = system.worktree_env(&settings, Utc::now());
+    let scan = with_control(|control| scan_worktrees(&env, control));
+    let removable = scan.worktrees.iter().filter(|w| w.removable()).count();
+    assert!(removable > 0 && removable < scan.worktrees.len());
+    let none = vec![false; scan.worktrees.len()];
+    assert!(worktrees::selected_items(&scan, &none).is_empty());
+    let all = vec![true; scan.worktrees.len()];
+    let selected = worktrees::selected_items(&scan, &all);
+    assert_eq!(selected.len(), removable);
+    assert!(selected.iter().all(|w| w.removable()));
+}
+
 fn check_shortcuts(system: &System) {
     let env = system.shortcut_env();
     let scan = with_control(|control| scan_shortcuts(&env, control));
@@ -281,6 +299,7 @@ fn the_pages_select_only_what_the_rules_allow() {
         check_keep_list();
         check_registry(&system);
         check_shortcuts(&system);
+        check_worktrees(&system);
     }
     // The scans changed nothing that would keep the fixture from going.
     assert!(fixture.remove(), "the demo fixture is removed");

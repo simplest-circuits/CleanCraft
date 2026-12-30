@@ -27,18 +27,20 @@ pub fn kind_title(kind: RunKind) -> String {
         RunKind::Browser => tr("Browser clean-up"),
         RunKind::Registry => tr("Broken registry entries"),
         RunKind::Shortcuts => tr("Broken shortcuts"),
+        RunKind::Worktrees => tr("Old worktrees"),
         RunKind::Shredder => tr("Data shredder"),
         RunKind::Automatic => tr("Automatic clean-up"),
     }
 }
 
-const KINDS: [RunKind; 7] = [
+const KINDS: [RunKind; 8] = [
     RunKind::Quick,
     RunKind::Automatic,
     RunKind::Disk,
     RunKind::Browser,
     RunKind::Registry,
     RunKind::Shortcuts,
+    RunKind::Worktrees,
     RunKind::Shredder,
 ];
 
@@ -73,6 +75,7 @@ pub fn kind_look(kind: RunKind) -> (Icon, Tint) {
         RunKind::Browser => (Icon::Globe, Tint::Series(4)),
         RunKind::Registry => (Icon::FolderTree, Tint::Series(7)),
         RunKind::Shortcuts => (Icon::Unlink, Tint::Series(6)),
+        RunKind::Worktrees => (Icon::Files, Tint::Series(0)),
         RunKind::Shredder => (Icon::Shredder, Tint::Series(1)),
     }
 }

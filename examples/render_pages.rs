@@ -247,6 +247,23 @@ fn scenes(r: &mut Renderer<'_>) -> Result<(), String> {
     })?;
     r.extra("shortcuts-result")?;
 
+    // Old worktrees.
+    r.open(Page::Worktrees)?;
+    r.act(|app, ui| app.worktrees.start_scan(ui, &app.shared))?;
+    r.primary(Page::Worktrees)?;
+    r.act(|app, _| {
+        app.worktrees.open_all();
+        app.worktrees.tick_all(true);
+    })?;
+    r.extra("worktrees-details")?;
+    r.act(|app, _| app.worktrees.ask_to_remove())?;
+    r.extra("worktrees-confirm")?;
+    r.act(|app, ui| {
+        app.worktrees.dismiss_dialogs();
+        app.worktrees.start_removal(ui, &app.shared);
+    })?;
+    r.extra("worktrees-result")?;
+
     // Programs.
     r.open(Page::Programs)?;
     r.primary(Page::Programs)?;

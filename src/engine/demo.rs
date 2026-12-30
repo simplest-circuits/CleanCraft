@@ -515,6 +515,7 @@ impl DemoFixture {
         self.populate_programs_and_registry()?;
         self.populate_shortcuts()?;
         self.populate_shredder(now)?;
+        self.populate_worktrees(now)?;
         self.populate_data(now)
     }
 
@@ -988,6 +989,55 @@ impl DemoFixture {
         )
     }
 
+    /// Two invented repositories with the worktrees that sessions of AI
+    /// coding tools left behind: some that can go, one with work in it, one
+    /// that is in use.
+    fn populate_worktrees(&self, now: DateTime<Utc>) -> Result<(), EngineError> {
+        let shop = DemoRepository::create(&self.profile().join("Projects").join("example-shop"))?;
+        let site = DemoRepository::create(&self.profile().join("Projects").join("sample-site"))?;
+
+        let claude = shop.folder.join(".claude").join("worktrees");
+        let old = claude.join("brave-lamp-1a2b3c");
+        shop.add_worktree(&old, Some("claude/brave-lamp-1a2b3c"))?;
+        write_file(&old.join(".env"), b"EXAMPLE_KEY=invented\n")?;
+        write_file(
+            &old.join("node_modules").join("example").join("index.js"),
+            &filler(6 * 1024 * 1024),
+        )?;
+        set_tree_age(&old, now, 41)?;
+
+        let recent = claude.join("quiet-river-4d5e6f");
+        shop.add_worktree(&recent, Some("claude/quiet-river-4d5e6f"))?;
+        write_file(
+            &recent.join("node_modules").join("example").join("index.js"),
+            &filler(5 * 1024 * 1024),
+        )?;
+
+        let empty = claude.join("old-lantern-7a8b9c");
+        std::fs::create_dir_all(&empty).map_err(|e| io("folders", &e))?;
+        set_age(&empty, now, 60)?;
+
+        let cursor = self.profile().join(r".cursor\worktrees\sample-site\x7k2p");
+        site.add_worktree(&cursor, Some("feature/new-header"))?;
+        write_file(
+            &cursor.join("notes.md"),
+            b"An invented note that was never committed.\n",
+        )?;
+        write_file(
+            &cursor.join("dist").join("site.js"),
+            &filler(3 * 1024 * 1024),
+        )?;
+        set_tree_age(&cursor, now, 75)?;
+
+        let codex = self.profile().join(r".codex\worktrees\9f3c\sample-site");
+        site.add_worktree(&codex, None)?;
+        write_file(
+            &codex.join("dist").join("site.js"),
+            &filler(4 * 1024 * 1024),
+        )?;
+        set_tree_age(&codex, now, 28)
+    }
+
     fn populate_data(&self, now: DateTime<Utc>) -> Result<(), EngineError> {
         let data = DataDir::new(self.data_dir());
         let mut settings = SettingsStore::load(&data);
@@ -997,7 +1047,7 @@ impl DemoFixture {
         // Invented statistics, so that the statistics page shows its chart.
         let mut stats = StatsStore::load(&data);
         let mb = 1024 * 1024u64;
-        let runs: [(i64, RunKind, &str, u64, u64, u64); 14] = [
+        let runs: [(i64, RunKind, &str, u64, u64, u64); 15] = [
             (340, RunKind::Disk, "D-01", 310 * mb, 420, 3),
             (300, RunKind::Quick, "D-01", 120 * mb, 180, 0),
             (262, RunKind::Browser, "B-10", 540 * mb, 2600, 12),
@@ -1008,6 +1058,7 @@ impl DemoFixture {
             (118, RunKind::Disk, "D-05", 1240 * mb, 9, 0),
             (92, RunKind::Browser, "B-10", 410 * mb, 1900, 7),
             (64, RunKind::Shortcuts, "S-08", 0, 4, 0),
+            (52, RunKind::Worktrees, "W-10", 730 * mb, 3, 1),
             (45, RunKind::Quick, "D-01", 180 * mb, 205, 0),
             (27, RunKind::Shredder, "M-1", 12 * mb, 5, 0),
             (12, RunKind::Automatic, "D-01", 96 * mb, 130, 0),
@@ -1038,6 +1089,135 @@ impl Drop for DemoFixture {
             self.remove();
         }
     }
+}
+
+fn git(e: gix::Error) -> EngineError {
+    EngineError::Format(format!("building the demo data (repositories): {e}"))
+}
+
+/// The files of the invented repositories, sorted by name as Git needs it.
+const DEMO_PROJECT: [(&str, &str); 4] = [
+    (".gitignore", "node_modules/\ndist/\n.env\n"),
+    ("README.md", "# An invented project\n"),
+    ("index.js", "console.log('An invented project');\n"),
+    ("package.json", "{ \"name\": \"invented-project\" }\n"),
+];
+
+/// An invented Git repository with one commit. It is built with `gix`, with
+/// none of the Git settings of the real PC.
+struct DemoRepository {
+    folder: PathBuf,
+    repo: gix::Repository,
+    commit: gix::ObjectId,
+    tree: gix::ObjectId,
+}
+
+impl DemoRepository {
+    fn create(folder: &Path) -> Result<DemoRepository, EngineError> {
+        let repo: gix::Repository = gix::ThreadSafeRepository::init_opts(
+            folder,
+            gix::create::Kind::WithWorktree,
+            gix::create::Options::default(),
+            gix::open::Options::isolated(),
+        )
+        .map_err(git)?
+        .into();
+        let mut tree = gix::objs::Tree::empty();
+        for (name, text) in DEMO_PROJECT {
+            write_file(&folder.join(name), text.as_bytes())?;
+            tree.entries.push(gix::objs::tree::Entry {
+                mode: gix::objs::tree::EntryKind::Blob.into(),
+                filename: name.into(),
+                oid: repo.write_blob(text).map_err(git)?.detach(),
+            });
+        }
+        let tree = repo.write_object(&tree).map_err(git)?.detach();
+        let author = gix::actor::SignatureRef {
+            name: "Demo User".into(),
+            email: "demo@example.com".into(),
+            time: "1700000000 +0000",
+        };
+        let commit = repo
+            .commit_as(
+                author,
+                author,
+                "refs/heads/main",
+                "An invented commit",
+                tree,
+                gix::commit::NO_PARENT_IDS,
+            )
+            .map_err(git)?
+            .detach();
+        Ok(DemoRepository {
+            folder: folder.to_path_buf(),
+            repo,
+            commit,
+            tree,
+        })
+    }
+
+    /// Adds a linked worktree on a new branch, or with a detached `HEAD`.
+    fn add_worktree(&self, path: &Path, branch: Option<&str>) -> Result<(), EngineError> {
+        for (name, text) in DEMO_PROJECT {
+            write_file(&path.join(name), text.as_bytes())?;
+        }
+        let id = path
+            .strip_prefix(&self.folder)
+            .ok()
+            .and_then(Path::file_name)
+            .map_or_else(
+                || format!("demo-{}", branch.map_or("detached", |_| "branch")),
+                |name| name.to_string_lossy().into_owned(),
+            );
+        let git_dir = self.repo.git_dir().join("worktrees").join(id);
+        let slashes = |path: &Path| path.to_string_lossy().replace('\\', "/");
+        let head = match branch {
+            Some(branch) => {
+                let target = format!("{}\n", self.commit);
+                write_file(
+                    &self.repo.git_dir().join("refs/heads").join(branch),
+                    target.as_bytes(),
+                )?;
+                format!("ref: refs/heads/{branch}\n")
+            }
+            None => format!("{}\n", self.commit),
+        };
+        write_file(&git_dir.join("HEAD"), head.as_bytes())?;
+        write_file(&git_dir.join("commondir"), b"../..\n")?;
+        write_file(
+            &git_dir.join("gitdir"),
+            format!("{}\n", slashes(&path.join(".git"))).as_bytes(),
+        )?;
+        write_file(
+            &path.join(".git"),
+            format!("gitdir: {}\n", slashes(&git_dir)).as_bytes(),
+        )?;
+        let state = gix::index::State::from(self.repo.index_from_tree(&self.tree).map_err(git)?);
+        gix::index::File::from_state(state, git_dir.join("index"))
+            .write(gix::index::write::Options::default(), Default::default())
+            .map_err(git)
+    }
+}
+
+/// [`set_age`] for a worktree: every file and folder in it and its `HEAD`.
+fn set_tree_age(worktree: &Path, now: DateTime<Utc>, days: i64) -> Result<(), EngineError> {
+    let link = std::fs::read_to_string(worktree.join(".git")).map_err(|e| io("files", &e))?;
+    if let Some(git_dir) = link.strip_prefix("gitdir: ") {
+        set_age(&Path::new(git_dir.trim()).join("HEAD"), now, days)?;
+    }
+    let mut stack = vec![worktree.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        for entry in win::fs::read_dir(&dir).map_err(|code| windows("folders", code))? {
+            let path = dir.join(&entry.name);
+            if entry.is_dir() {
+                stack.push(path);
+            } else {
+                set_age(&path, now, days)?;
+            }
+        }
+        set_age(&dir, now, days)?;
+    }
+    Ok(())
 }
 
 fn filler(size: usize) -> Vec<u8> {
@@ -1810,6 +1990,28 @@ mod tests {
         assert_eq!(shortcuts.examined, 7);
         assert_eq!(shortcuts.shortcuts.len(), 5);
 
+        let worktree_env = system.worktree_env(&settings.settings, now);
+        assert_eq!(worktree_env.search_roots, [f.profile()]);
+        assert!(!worktree_env.user_git_config && worktree_env.git_installation_configs.is_empty());
+        let found =
+            with_control(|c| crate::engine::worktrees::scan_worktrees(&worktree_env, c)).worktrees;
+        let free: Vec<String> = found
+            .iter()
+            .filter(|w| w.removable())
+            .map(|w| w.name())
+            .collect();
+        assert_eq!(
+            free,
+            ["brave-lamp-1a2b3c", "sample-site", "old-lantern-7a8b9c"],
+            "{found:?}"
+        );
+        assert_eq!(found.len(), 5);
+        let removable: Vec<_> = found.iter().filter(|w| w.removable()).cloned().collect();
+        let report = with_control(|c| {
+            crate::engine::worktrees::remove_worktrees(&worktree_env, &removable, c)
+        });
+        assert_eq!((report.removed, report.skipped), (3, 0), "{report:?}");
+
         let programs_env = system.programs_env();
         let programs = crate::engine::programs::list_programs(&programs_env);
         assert_eq!(programs.len(), 7);
@@ -1843,7 +2045,7 @@ mod tests {
         assert!(items.iter().all(|i| i.refusal.is_none()), "{items:?}");
 
         let stats = StatsStore::load(&system.data).summary(now);
-        assert_eq!(stats.all_time.runs, 14);
+        assert_eq!(stats.all_time.runs, 15);
     }
 
     #[test]

@@ -391,6 +391,23 @@ fn walk(demo: &mut Demo, seen: &mut dyn FnMut(&str, &Demo)) {
     });
     seen("shortcuts, result", demo);
 
+    demo.open(Page::Worktrees);
+    seen("worktrees, start", demo);
+    demo.act(|app, ui| app.worktrees.start_scan(ui, &app.shared));
+    seen("worktrees, scanned", demo);
+    demo.act(|app, _| app.worktrees.open_all());
+    seen("worktrees, details", demo);
+    demo.act(|app, _| {
+        app.worktrees.tick_all(true);
+        app.worktrees.ask_to_remove();
+    });
+    seen("worktrees, confirmation", demo);
+    demo.act(|app, ui| {
+        app.worktrees.dismiss_dialogs();
+        app.worktrees.start_removal(ui, &app.shared);
+    });
+    seen("worktrees, result", demo);
+
     demo.open(Page::Programs);
     seen("programs", demo);
     demo.act(|app, _| app.programs.ask_about_first());

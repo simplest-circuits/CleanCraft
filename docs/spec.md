@@ -398,7 +398,7 @@ Built-in list (own choice OC-44: only browsers whose vendor documents the folder
 
 **What the user sees.** Totals (space freed, items removed) for all time and the last 30 days; a bar chart of space freed per month for the last 12 months; a table per feature. A button "Reset statistics" (with confirmation).
 
-- **ST-01** After every cleaning run one record is appended to `stats.json`: time (UTC), kind (`quick`, `disk`, `browser`, `registry`, `shortcuts`, `shredder`, `automatic`), bytes freed, items removed, items skipped, and the same three numbers per category id.
+- **ST-01** After every cleaning run one record is appended to `stats.json`: time (UTC), kind (`quick`, `disk`, `browser`, `registry`, `shortcuts`, `worktrees`, `shredder`, `automatic`), bytes freed, items removed, items skipped, and the same three numbers per category id.
 - **ST-02** No file names, paths, site names or registry data are stored in statistics. (own choice OC-81: statistics must not become a record of what the user had.)
 - **ST-03** At most 5,000 records are kept; older ones are merged into one record per month. (own choice OC-82.)
 - **ST-04** Shredded bytes count as freed; restored registry or shortcut entries do not change statistics.
@@ -412,6 +412,7 @@ Built-in list (own choice OC-44: only browsers whose vendor documents the folder
 | Age limit for temporary files (D-01, D-02) | 1, 3, 7, 14, 30 days | 7 | OC-21 |
 | Age limit for error reports and logs (D-03, D-04, D-07) | 7, 30, 90 days | 30 | OC-22, OC-24 |
 | Age limit for dumps (D-05, D-06) | 1, 7, 30 days | 7 | OC-23 |
+| Age limit for worktrees (W-04) | 3, 7, 14, 30, 90 days | 14 | OC-99 |
 | Default shredder method | M-1..M-4 | M-1 | OC-70 |
 | Sites to keep | list of hosts | empty | B-50..B-52 |
 | Extra browser folders | list of folders | empty | B-08 |
@@ -607,3 +608,28 @@ The sections above are unchanged. For version 0.2.0 the spec owner decided the f
 | B-20 (`Code Cache`) | The folder `Code Cache` is not cleaned; B-20 covers `Cache` and `Media Cache` only. | OQ-4 is open: the folder name was confirmed only through a summary of a truncated source file. |
 
 Not amendments, but decisions inside what the rules allow: the reason text of a registry entry with an unquoted command line names the shortest reading that ends like a file name, or the whole command line (X-02 itself is unchanged: such an entry is reported only if no reading exists); the information box of the shredder page holds the three-sentence summary that section 8 asks for, and Help holds 8.4 in full.
+
+## 18. Worktrees of AI coding tools (added after 0.3.0)
+
+Requested by the project owner: remove the Git worktrees that old sessions of AI coding tools left behind, and free their space. A worktree is a second checkout of a repository in its own folder, often with its own packages and build output. Git's terms are those of [GIT-WORKTREE] and [GIT-LAYOUT].
+
+This section is an exception to the rule that CleanCraft never offers a folder inside the user profile and outside the application-data folders (amendment to D-13). It is narrow on purpose: only folders in the tools' own places, only when Git's data shows that nothing would be lost, never ticked by the program.
+
+- **W-01** Places. A tool's place is a folder `worktrees` in: `.claude` at the top of a repository [CLAUDE-WT]; `.codex` in the profile, or the folder named by `CODEX_HOME` [CODEX-WT]; `.windsurf` in the profile [WINDSURF-WT]; `.cursor` in the profile [CURSOR-WT-FORUM]; `.grok` in the profile [CURSOR-WT]. The same folder names are accepted wherever W-02 finds them. Worktrees that lie anywhere else were made by the user and are neither offered nor shown.
+- **W-02** Search. The profile, then the fixed drives, up to six levels deep and up to two levels into a repository; without the folders of Windows, installed programs, program data, application data and other accounts, without folders whose name begins with `.` or `$`, without `node_modules`, and without links (G-12). (own choice OC-100.)
+- **W-03** Known to its repository. The `.git` file of the worktree names a folder `<repository>/worktrees/<id>` whose files `gitdir` and `commondir` name the worktree and the repository in return [GIT-LAYOUT]. A folder with content that fails this test is shown and cannot be removed. An empty folder in a tool's place can be removed once it is as old as W-04 asks.
+- **W-04** Old. Nothing in the folder, nor the worktree's `HEAD` and its log, has changed within the age limit. The index does not count: Git rewrites it when it only reads. (own choice OC-99: 14 days.)
+- **W-05** Unchanged. No difference between the last commit, the index and the files, and no new file that Git does not ignore. New files are looked for whatever `status.showUntrackedFiles` says.
+- **W-06** Not in use and nothing hidden. Not locked [GIT-WORKTREE]; no merge, rebase, cherry-pick, revert or bisect under way; no file marked "assume unchanged", and none marked "skip worktree" that exists.
+- **W-07** Commits are kept. `HEAD` is on a branch, or its commit can be reached from a branch, remote branch, tag or another reference of the repository. The worktree has no references of its own.
+- **W-08** Nothing else inside. No submodule, no other repository in the folder, no file whose data is not on this disk (G-13).
+- If any of W-03 to W-08 fails, or cannot be read, the worktree is listed under "Stays" with the reason and cannot be ticked.
+- **W-09** The page shows folder, repository, tool, date of the last change and size; under "Details" the branch and the ignored files and folders that go with the worktree. Nothing is ticked. The confirmation says that ignored files (`.env`, `node_modules`) are deleted too and that this cannot be undone. Right before a removal every test is made again, and the commit, the branch and the list of ignored files must be those of the scan (G-19).
+- **W-10** Removal. The folder is first renamed next to its old place; Windows refuses that while a program works in it, and then nothing has changed. Then the entry `<repository>/worktrees/<id>` is deleted, then the folder. Links in it are removed as links; what they point to stays. If the deletion stops half-way, the rest keeps the name ending in `.cleancraft-removing` and is offered again by the next scan.
+- **W-11** Branches, commits and the tools' own data (chats, settings, caches) are never touched. Cancel takes effect between two worktrees. Quick clean and the automatic clean-up never remove worktrees.
+- **W-12** No program is started: Git's data is read by a library, and filter drivers and file-system monitors named in the settings of a repository are not run. Files in formats that need such a driver count as unchanged only if their size and time say so.
+
+Own choices:
+
+- OC-99 (W-04) 14 days without a change; 3, 7, 14, 30 or 90 can be chosen. Long enough for a session that is taken up again after a holiday week.
+- OC-100 (W-02) Six levels cover the usual places of projects (`Documents\GitHub\<name>`, `D:\dev\<group>\<name>`) without walking through whole drives.

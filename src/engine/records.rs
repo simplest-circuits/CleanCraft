@@ -24,6 +24,9 @@ use super::stats::{CategoryNumbers, RunKind, RunRecord};
 /// The category id used for removed shortcuts.
 pub const SHORTCUT_CATEGORY: &str = "S-08";
 
+/// The category id used for removed worktrees.
+pub const WORKTREE_CATEGORY: &str = "W-10";
+
 /// Adds numbers to a category.
 fn add(
     categories: &mut BTreeMap<String, CategoryNumbers>,
@@ -107,6 +110,19 @@ pub fn shortcuts_record(time: DateTime<Utc>, removal: &ShortcutRemoval) -> RunRe
         removal.skipped,
     );
     RunRecord::new(time, RunKind::Shortcuts, categories)
+}
+
+/// The record of a removal of worktrees.
+pub fn worktrees_record(time: DateTime<Utc>, report: &CleanReport) -> RunRecord {
+    let mut categories = BTreeMap::new();
+    add(
+        &mut categories,
+        WORKTREE_CATEGORY,
+        report.bytes_freed,
+        report.removed,
+        report.skipped,
+    );
+    RunRecord::new(time, RunKind::Worktrees, categories)
 }
 
 /// The record of a shredder run, per method used (ST-04).
@@ -198,6 +214,13 @@ pub fn failed_in_shortcuts(removal: &ShortcutRemoval) -> Vec<FailedItem> {
             _ => None,
         })
         .collect()
+}
+
+/// The worktrees that could not be removed.
+pub fn failed_in_worktrees(report: &CleanReport) -> Vec<FailedItem> {
+    let mut failed = Vec::new();
+    failed_in_report(WORKTREE_CATEGORY, report, &mut failed);
+    failed
 }
 
 /// The failed files of a shredder run.

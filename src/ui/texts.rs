@@ -55,6 +55,7 @@ pub fn progress_category(category: &str) -> String {
         || is_rule_id(category)
         || category == "registry"
         || category == "shortcuts"
+        || category == crate::engine::worktrees::FEATURE
     {
         return String::new();
     }
@@ -384,6 +385,7 @@ mod tests {
         assert!(!is_rule_id("Web-1"));
         assert_eq!(progress_category("B-20"), "");
         assert_eq!(progress_category("shortcuts"), "");
+        assert_eq!(progress_category("worktrees"), "");
         assert_eq!(progress_category("Example Browser"), "Example Browser");
     }
 
